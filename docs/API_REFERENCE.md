@@ -382,11 +382,14 @@ Recent jobs, newest first.
   "top_p": 0.9,
   "max_tokens": 64,
   "system_prompt": null,
-  "model": null
+  "model": null,
+  "raw": false
 }
 ```
 
-`model` optional; default is the active engine.
+`model` optional; default is the active engine. A model named here is loaded on demand **without** becoming the active one, so testing a model on the Try page never changes what Chat, Tasks, or `/v1` use.
+
+`raw: true` sends `message` exactly as written: no chat template, no history. Used by Try → Complete and by Compare → Raw continuation.
 
 ```json
 {
@@ -423,7 +426,7 @@ Built-in benchmark tasks: `task_id`, `name`, `category`, `goal`.
 ```
 
 `planner`: `auto` | `oracle` | `active` | `hub`.  
-`auto` + a known `task_id` uses the oracle. Live planning needs an instruct model and `active` / `hub`.
+`auto` + a known `task_id` uses the built-in practice plan. `hub` (or `active`) lets `model` plan each step; the model loads on demand and does not become active.
 
 ---
 

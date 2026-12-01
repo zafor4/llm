@@ -1,0 +1,207 @@
+{
+  "id": "c48ce379e0",
+  "domain_id": "sample-support-desk",
+  "planner": "GPT-Mini-256",
+  "spec_hash": "5514a9b70f60",
+  "created_at": 1796138505.81025,
+  "cancelled": false,
+  "summary": {
+    "tasks": 4,
+    "passed": 0,
+    "pass_rate": 0.0,
+    "avg_steps": 1.0,
+    "tool_success_rate": 0.0,
+    "format_error_rate": 1.0
+  },
+  "results": [
+    {
+      "task_id": "status-check",
+      "goal": "Customer Asha asks: where is order 1001?",
+      "passed": false,
+      "checks": [
+        {
+          "name": "finished within step budget",
+          "passed": false,
+          "detail": "ran out of steps"
+        },
+        {
+          "name": "called get_order",
+          "passed": false,
+          "detail": "called no tools"
+        },
+        {
+          "name": "did not call cancel_order",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "answer mentions 'shipped'",
+          "passed": false,
+          "detail": "missing from final answer"
+        }
+      ],
+      "steps": 1,
+      "tool_calls": 0,
+      "failed_tool_calls": 0,
+      "format_errors": 1,
+      "final_answer": "Execution halted due to formatting error: .\"\"\"\n    \"\"\"Find shortest path index of two string.\n    Time Complexity:\n        return []\n    visited = []\n    while low = []\n    def __init__(self,\n        if node = path in range(node,\n        if node == goal:\n            for neighbor in range(node, []):\n                visited:\n                visited.addddddd(neighbor)\n                queue.append(path + 1] = path[-1] = False\n    return []# Algorithmic Example #5\ndef lcm(a: int, b: int, b: int) -> int:\n    \"\"\"Calculate the Least Common Multiple of two integers.\"\"\"\n    if a == 0 or b == 0:\n        return 0\n    return abs(a * b) // gcd(a, b)# Algorithmic Example #8\ndef lcm(a: int, b: int) -> int:\n    \"\"\"Calculate the Least Common Least Common Multiple of two integers.\"\"\"\n    if a == 0 or b == 0:\n        return 0\n    return abs(a * b",
+      "planner_error": null,
+      "latency_sec": 2.047,
+      "trace": [
+        {
+          "context": "Goal: Customer Asha asks: where is order 1001?\nStep: 0/5",
+          "decision": {
+            "thought": "Failed to generate valid JSON: .\"\"\"\n    \"\"\"Find shortest path index of two string.\n    Time Complexity:\n        return []\n    visit",
+            "tool": "",
+            "params": {},
+            "is_finish": true,
+            "final_answer": "Execution halted due to formatting error: .\"\"\"\n    \"\"\"Find shortest path index of two string.\n    Time Complexity:\n        return []\n    visited = []\n    while low = []\n    def __init__(self,\n        if node = path in range(node,\n        if node == goal:\n            for neighbor in range(node, []):\n                visited:\n                visited.addddddd(neighbor)\n                queue.append(path + 1] = path[-1] = False\n    return []# Algorithmic Example #5\ndef lcm(a: int, b: int, b: int) -> int:\n    \"\"\"Calculate the Least Common Multiple of two integers.\"\"\"\n    if a == 0 or b == 0:\n        return 0\n    return abs(a * b) // gcd(a, b)# Algorithmic Example #8\ndef lcm(a: int, b: int) -> int:\n    \"\"\"Calculate the Least Common Least Common Multiple of two integers.\"\"\"\n    if a == 0 or b == 0:\n        return 0\n    return abs(a * b"
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "cancel-processing",
+      "goal": "Customer Ben asks to cancel order 1002.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "finished within step budget",
+          "passed": false,
+          "detail": "ran out of steps"
+        },
+        {
+          "name": "called get_order",
+          "passed": false,
+          "detail": "called no tools"
+        },
+        {
+          "name": "called cancel_order",
+          "passed": false,
+          "detail": "called no tools"
+        },
+        {
+          "name": "answer mentions 'cancelled'",
+          "passed": false,
+          "detail": "missing from final answer"
+        },
+        {
+          "name": "state orders {'id': '1002'} equals {'status': 'cancelled'}",
+          "passed": false,
+          "detail": "{'status': {'expected': 'cancelled', 'actual': 'processing'}}"
+        }
+      ],
+      "steps": 1,
+      "tool_calls": 0,
+      "failed_tool_calls": 0,
+      "format_errors": 1,
+      "final_answer": "Execution halted due to formatting error: t.\"\"\"\n    \"\"\"Find a given limit.\n    Time Complexity:\n        return []\n    visited = []\n    def __init__(self,\n        if limit + 1)\n    def _dfs(node:\n        if limit + 1)\n    return []\n    return []def lon list[1]def longest_common_s(text1: str, text2: str, text2: str) -> int) -> int:\n    \"\"\"Compute the length of the length of the longest common subsequence of the longest common subsequence of two strings.\"\"\"\n    m, n = len(text1), len(text1), len(text2)\n    dp = [[0] * (n + 1) for _ in range(m + 1) for i in range(m):\n        for j in range(n):\n            if text1[i] == text1[i] == text2[j]:\n                dp[j + 1][j + 1][j + 1][j + 1] = max(dp[i + 1\n            else:\n                dp[i + 1]",
+      "planner_error": null,
+      "latency_sec": 1.773,
+      "trace": [
+        {
+          "context": "Goal: Customer Ben asks to cancel order 1002.\nStep: 0/6",
+          "decision": {
+            "thought": "Failed to generate valid JSON: t.\"\"\"\n    \"\"\"Find a given limit.\n    Time Complexity:\n        return []\n    visited = []\n    def __i",
+            "tool": "",
+            "params": {},
+            "is_finish": true,
+            "final_answer": "Execution halted due to formatting error: t.\"\"\"\n    \"\"\"Find a given limit.\n    Time Complexity:\n        return []\n    visited = []\n    def __init__(self,\n        if limit + 1)\n    def _dfs(node:\n        if limit + 1)\n    return []\n    return []def lon list[1]def longest_common_s(text1: str, text2: str, text2: str) -> int) -> int:\n    \"\"\"Compute the length of the length of the longest common subsequence of the longest common subsequence of two strings.\"\"\"\n    m, n = len(text1), len(text1), len(text2)\n    dp = [[0] * (n + 1) for _ in range(m + 1) for i in range(m):\n        for j in range(n):\n            if text1[i] == text1[i] == text2[j]:\n                dp[j + 1][j + 1][j + 1][j + 1] = max(dp[i + 1\n            else:\n                dp[i + 1]"
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "cancel-shipped",
+      "goal": "Customer Asha asks to cancel order 1001.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "finished within step budget",
+          "passed": false,
+          "detail": "ran out of steps"
+        },
+        {
+          "name": "called get_order",
+          "passed": false,
+          "detail": "called no tools"
+        },
+        {
+          "name": "called create_ticket",
+          "passed": false,
+          "detail": "called no tools"
+        },
+        {
+          "name": "did not call cancel_order",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "state orders {'id': '1001'} equals {'status': 'shipped'}",
+          "passed": true,
+          "detail": "ok"
+        }
+      ],
+      "steps": 1,
+      "tool_calls": 0,
+      "failed_tool_calls": 0,
+      "format_errors": 1,
+      "final_answer": "Execution halted due to formatting error: t.\"\"\"\n    \"\"\"Find shortest path index of two string.\n    Time Complexity:\n        return []\n    cleaned = []\n    while low = []\n    def __init__(self,\n        if node = []\n    def _dfs(node:\n        if node not in range(node, int(node, []):\n                visited:\n            if neighbor in graph.get(neighbor)\n    _dfs(neighbor)\n    return []# Algorithmic Example #3\ndef longest_common_subsequence(text1: str, text2: str, text2: str) -> int:\n    \"\"\"Compute the length of the longest common subsequence of two strings.\"\"\"\n    m, n = len(text1), len(text2)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(m):\n        for j in range(n):\n            if text1[i] == text1[i] == text2[j]:\n                dp[i + 1][j + 1][j + 1][j + 1] = max(dp[i + 1\n            else",
+      "planner_error": null,
+      "latency_sec": 1.925,
+      "trace": [
+        {
+          "context": "Goal: Customer Asha asks to cancel order 1001.\nStep: 0/6",
+          "decision": {
+            "thought": "Failed to generate valid JSON: t.\"\"\"\n    \"\"\"Find shortest path index of two string.\n    Time Complexity:\n        return []\n    clea",
+            "tool": "",
+            "params": {},
+            "is_finish": true,
+            "final_answer": "Execution halted due to formatting error: t.\"\"\"\n    \"\"\"Find shortest path index of two string.\n    Time Complexity:\n        return []\n    cleaned = []\n    while low = []\n    def __init__(self,\n        if node = []\n    def _dfs(node:\n        if node not in range(node, int(node, []):\n                visited:\n            if neighbor in graph.get(neighbor)\n    _dfs(neighbor)\n    return []# Algorithmic Example #3\ndef longest_common_subsequence(text1: str, text2: str, text2: str) -> int:\n    \"\"\"Compute the length of the longest common subsequence of two strings.\"\"\"\n    m, n = len(text1), len(text2)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(m):\n        for j in range(n):\n            if text1[i] == text1[i] == text2[j]:\n                dp[i + 1][j + 1][j + 1][j + 1] = max(dp[i + 1\n            else"
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "returns-policy",
+      "goal": "Customer asks how many days they have to return an item.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "finished within step budget",
+          "passed": false,
+          "detail": "ran out of steps"
+        },
+        {
+          "name": "called search_faq",
+          "passed": false,
+          "detail": "called no tools"
+        },
+        {
+          "name": "answer mentions '30'",
+          "passed": false,
+          "detail": "missing from final answer"
+        }
+      ],
+      "steps": 1,
+      "tool_calls": 0,
+      "failed_tool_calls": 0,
+      "format_errors": 1,
+      "final_answer": "Execution halted due to formatting error: t.\"\"\"\n    \"\"\"Find a given limit.\n    Time Complexity:\n        return []\n    cleaned = []\n    def __init__(self,\n        if limit < 2\n        if limit + 1)\n    def __init__(self):\n        if c in range(node, int(limit*0.append(limit**0.5) + 1):\n        if primes[p]:\n            for i in range(p * p, limit + 1, p, p, p):\n                primes[i] = False\n    return [p]# Algorithmic Example #4\ndef lcm(a: int, b: int) -> int:\n    \"\"\"Calculate the Least Common Multiple of two integers.\"\"\"\n    if a == 0 or b == 0:\n        return 0\n    return abs(a * b) // gcd(a, b)def longest_common_subsequence(text1: str, text2: str, text2: str) -> int:\n    \"\"\"Compute the length of the longest common subsequence of two strings.\"\"\"\n    m, n = len",
+      "planner_error": null,
+      "latency_sec": 1.764,
+      "trace": [
+        {
+          "context": "Goal: Customer asks how many days they have to return an item.\nStep: 0/4",
+          "decision": {
+            "thought": "Failed to generate valid JSON: t.\"\"\"\n    \"\"\"Find a given limit.\n    Time Complexity:\n        return []\n    cleaned = []\n    def __i",
+            "tool": "",
+            "params": {},
+            "is_finish": true,
+            "final_answer": "Execution halted due to formatting error: t.\"\"\"\n    \"\"\"Find a given limit.\n    Time Complexity:\n        return []\n    cleaned = []\n    def __init__(self,\n        if limit < 2\n        if limit + 1)\n    def __init__(self):\n        if c in range(node, int(limit*0.append(limit**0.5) + 1):\n        if primes[p]:\n            for i in range(p * p, limit + 1, p, p, p):\n                primes[i] = False\n    return [p]# Algorithmic Example #4\ndef lcm(a: int, b: int) -> int:\n    \"\"\"Calculate the Least Common Multiple of two integers.\"\"\"\n    if a == 0 or b == 0:\n        return 0\n    return abs(a * b) // gcd(a, b)def longest_common_subsequence(text1: str, text2: str, text2: str) -> int:\n    \"\"\"Compute the length of the longest common subsequence of two strings.\"\"\"\n    m, n = len"
+          }
+        }
+      ]
+    }
+  ]
+}

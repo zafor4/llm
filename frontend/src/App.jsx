@@ -1,8 +1,7 @@
 ﻿import React, { useState, useEffect, useCallback } from 'react';
 import Sidebar from './components/Sidebar';
 import DashboardApp from './components/DashboardApp';
-import ChatbotApp from './components/ChatbotApp';
-import CodingAgentApp from './components/CodingAgentApp';
+import TryApp from './components/TryApp';
 import TrainingStudioApp from './components/TrainingStudioApp';
 import ModelsFleetApp from './components/ModelsFleetApp';
 import BenchmarksApp from './components/BenchmarksApp';
@@ -70,8 +69,7 @@ export default function App() {
     models: ['Models', 'Pick the model you are using, or add one from Hugging Face or Ollama.'],
     instances: ['Instances', 'A base stays untouched. An instance is a copy of it specialized for one domain, with versions you can roll back.'],
     domains: ['Domains', 'A field with its tools and practice tasks. Measure models in it and turn good runs into training data.'],
-    chat: ['Chat', 'Talk to the model you are using.'],
-    agent: ['Tasks', 'Watch an agent work through a practice job.'],
+    try: ['Try', 'Talk to the model you are using, or watch an agent work through a practice job.'],
     resources: ['Resources', 'Watch this computer and free memory.'],
     gateway: ['Connect', 'Let other apps use your models.'],
     benchmarks: ['Health', 'Recorded results and a quick check that everything works.'],
@@ -106,16 +104,13 @@ export default function App() {
               onRefresh={refreshHub}
             />
           )}
-          {activeApp === 'chat' && (
-            <ChatbotApp
+          {activeApp === 'try' && (
+            <TryApp
               activeModel={activeModel}
               modelsList={modelsList}
               setActiveModel={setActiveModel}
               onRefresh={refreshHub}
             />
-          )}
-          {activeApp === 'agent' && (
-            <CodingAgentApp activeModel={activeModel} modelsList={modelsList} />
           )}
           {activeApp === 'training' && (
             <TrainingStudioApp

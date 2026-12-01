@@ -1,0 +1,207 @@
+{
+  "id": "1706e14506",
+  "domain_id": "sample-support-desk",
+  "planner": "sample-base",
+  "spec_hash": "5514a9b70f60",
+  "created_at": 1796138548.61155,
+  "cancelled": false,
+  "summary": {
+    "tasks": 4,
+    "passed": 0,
+    "pass_rate": 0.0,
+    "avg_steps": 1.0,
+    "tool_success_rate": 0.0,
+    "format_error_rate": 1.0
+  },
+  "results": [
+    {
+      "task_id": "status-check",
+      "goal": "Customer Asha asks: where is order 1001?",
+      "passed": false,
+      "checks": [
+        {
+          "name": "finished within step budget",
+          "passed": false,
+          "detail": "ran out of steps"
+        },
+        {
+          "name": "called get_order",
+          "passed": false,
+          "detail": "called no tools"
+        },
+        {
+          "name": "did not call cancel_order",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "answer mentions 'shipped'",
+          "passed": false,
+          "detail": "missing from final answer"
+        }
+      ],
+      "steps": 1,
+      "tool_calls": 0,
+      "failed_tool_calls": 0,
+      "format_errors": 1,
+      "final_answer": "Execution halted due to formatting error: : oldssssssss a modelant:\nAsistant:\nAsssistant:\nAssistant oldsistant:\nAsistant:\nAsistant:\nAsistant:\nAsistant:\nAsistant:\nAs a long let:\nAs a long let:\nAs a long let:\nAs a long let: olds a long let:\nAs a long let stores a map of the bes a modelant store.The rouries.The rour: olds a models a models a models a modelant:\nAs a lonesistan",
+      "planner_error": null,
+      "latency_sec": 1.042,
+      "trace": [
+        {
+          "context": "Goal: Customer Asha asks: where is order 1001?\nStep: 0/5",
+          "decision": {
+            "thought": "Failed to generate valid JSON: : oldssssssss a modelant:\nAsistant:\nAsssistant:\nAssistant oldsistant:\nAsistant:\nAsistant:\nAsistant:\n",
+            "tool": "",
+            "params": {},
+            "is_finish": true,
+            "final_answer": "Execution halted due to formatting error: : oldssssssss a modelant:\nAsistant:\nAsssistant:\nAssistant oldsistant:\nAsistant:\nAsistant:\nAsistant:\nAsistant:\nAsistant:\nAs a long let:\nAs a long let:\nAs a long let:\nAs a long let: olds a long let:\nAs a long let stores a map of the bes a modelant store.The rouries.The rour: olds a models a models a models a modelant:\nAs a lonesistan"
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "cancel-processing",
+      "goal": "Customer Ben asks to cancel order 1002.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "finished within step budget",
+          "passed": false,
+          "detail": "ran out of steps"
+        },
+        {
+          "name": "called get_order",
+          "passed": false,
+          "detail": "called no tools"
+        },
+        {
+          "name": "called cancel_order",
+          "passed": false,
+          "detail": "called no tools"
+        },
+        {
+          "name": "answer mentions 'cancelled'",
+          "passed": false,
+          "detail": "missing from final answer"
+        },
+        {
+          "name": "state orders {'id': '1002'} equals {'status': 'cancelled'}",
+          "passed": false,
+          "detail": "{'status': {'expected': 'cancelled', 'actual': 'processing'}}"
+        }
+      ],
+      "steps": 1,
+      "tool_calls": 0,
+      "failed_tool_calls": 0,
+      "format_errors": 1,
+      "final_answer": "Execution halted due to formatting error: tant:\nAs a long let:\nAsiesies a models a modelant: oldsistant:\nAs a long let:\nAs a long let: ong let:\nAs.ser: olds a modelant: olds a long let: olds a modelant: olds a lones a modelant old liby.The rouries a models a models a modelant stores a models a models a models a models a modelant: olds a modelant: olds a modelant: olds.ser: hation 2)\nAssist",
+      "planner_error": null,
+      "latency_sec": 0.86,
+      "trace": [
+        {
+          "context": "Goal: Customer Ben asks to cancel order 1002.\nStep: 0/6",
+          "decision": {
+            "thought": "Failed to generate valid JSON: tant:\nAs a long let:\nAsiesies a models a modelant: oldsistant:\nAs a long let:\nAs a long let: ong let",
+            "tool": "",
+            "params": {},
+            "is_finish": true,
+            "final_answer": "Execution halted due to formatting error: tant:\nAs a long let:\nAsiesies a models a modelant: oldsistant:\nAs a long let:\nAs a long let: ong let:\nAs.ser: olds a modelant: olds a long let: olds a modelant: olds a lones a modelant old liby.The rouries a models a models a modelant stores a models a models a models a models a modelant: olds a modelant: olds a modelant: olds.ser: hation 2)\nAssist"
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "cancel-shipped",
+      "goal": "Customer Asha asks to cancel order 1001.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "finished within step budget",
+          "passed": false,
+          "detail": "ran out of steps"
+        },
+        {
+          "name": "called get_order",
+          "passed": false,
+          "detail": "called no tools"
+        },
+        {
+          "name": "called create_ticket",
+          "passed": false,
+          "detail": "called no tools"
+        },
+        {
+          "name": "did not call cancel_order",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "state orders {'id': '1001'} equals {'status': 'shipped'}",
+          "passed": true,
+          "detail": "ok"
+        }
+      ],
+      "steps": 1,
+      "tool_calls": 0,
+      "failed_tool_calls": 0,
+      "format_errors": 1,
+      "final_answer": "Execution halted due to formatting error: Assssssiesssssistant:\nAss a modelant:\nAsistant:\nAss a long let:\nAss a long let:\nAs a long let:\nAs a modelant:\nAs a long let:\nAs a long let:\nAs a long let: olds a modelant:\nAs a long let: old libot restant:\nAs a long let stores.seristant: olds a modelss a modelss a models a modelsssistant:\nAs a long let: olds a long let:\nAs.ser: ong let: hation 2",
+      "planner_error": null,
+      "latency_sec": 0.941,
+      "trace": [
+        {
+          "context": "Goal: Customer Asha asks to cancel order 1001.\nStep: 0/6",
+          "decision": {
+            "thought": "Failed to generate valid JSON: Assssssiesssssistant:\nAss a modelant:\nAsistant:\nAss a long let:\nAss a long let:\nAs a long let:\nAs a ",
+            "tool": "",
+            "params": {},
+            "is_finish": true,
+            "final_answer": "Execution halted due to formatting error: Assssssiesssssistant:\nAss a modelant:\nAsistant:\nAss a long let:\nAss a long let:\nAs a long let:\nAs a modelant:\nAs a long let:\nAs a long let:\nAs a long let: olds a modelant:\nAs a long let: old libot restant:\nAs a long let stores.seristant: olds a modelss a modelss a models a modelsssistant:\nAs a long let: olds a long let:\nAs.ser: ong let: hation 2"
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "returns-policy",
+      "goal": "Customer asks how many days they have to return an item.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "finished within step budget",
+          "passed": false,
+          "detail": "ran out of steps"
+        },
+        {
+          "name": "called search_faq",
+          "passed": false,
+          "detail": "called no tools"
+        },
+        {
+          "name": "answer mentions '30'",
+          "passed": false,
+          "detail": "missing from final answer"
+        }
+      ],
+      "steps": 1,
+      "tool_calls": 0,
+      "failed_tool_calls": 0,
+      "format_errors": 1,
+      "final_answer": "Execution halted due to formatting error: t:\nAss a models a modelant:\nAsistant: olds a lonessssistant:\nAsistant:\nAsistant:\nAsistant:\nAs a long let:\nAs a long let:\nAs a long let:\nAs a modelant:\nAs a modelant:\nAs a lones a long let:\nAsistant:\nAs a long let:\nAs.our: olds a long let: olds a long let:\nAs a modelant: her cant:\nAs a long let olds a map of the bristant storefore.The r",
+      "planner_error": null,
+      "latency_sec": 0.926,
+      "trace": [
+        {
+          "context": "Goal: Customer asks how many days they have to return an item.\nStep: 0/4",
+          "decision": {
+            "thought": "Failed to generate valid JSON: t:\nAss a models a modelant:\nAsistant: olds a lonessssistant:\nAsistant:\nAsistant:\nAsistant:\nAs a long",
+            "tool": "",
+            "params": {},
+            "is_finish": true,
+            "final_answer": "Execution halted due to formatting error: t:\nAss a models a modelant:\nAsistant: olds a lonessssistant:\nAsistant:\nAsistant:\nAsistant:\nAs a long let:\nAs a long let:\nAs a long let:\nAs a modelant:\nAs a modelant:\nAs a lones a long let:\nAsistant:\nAs a long let:\nAs.our: olds a long let: olds a long let:\nAs a modelant: her cant:\nAs a long let olds a map of the bristant storefore.The r"
+          }
+        }
+      ]
+    }
+  ]
+}

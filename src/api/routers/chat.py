@@ -26,6 +26,8 @@ class ChatRequest(BaseModel):
     max_tokens: int = 64
     system_prompt: Optional[str] = None
     model: Optional[str] = None
+    # raw=True sends `message` as the exact text to continue, with no chat template or history.
+    raw: bool = False
 
 
 @router.post("")
@@ -40,11 +42,14 @@ def generate_chat_response(req: ChatRequest):
             "model_used": None,
         }
 
-    prompt = format_chat_prompt(
-        req.message,
-        history=[m.model_dump() for m in (req.history or [])],
-        system_prompt=req.system_prompt,
-    )
+    if req.raw:
+        prompt = req.message
+    else:
+        prompt = format_chat_prompt(
+            req.message,
+            history=[m.model_dump() for m in (req.history or [])],
+            system_prompt=req.system_prompt,
+        )
     try:
         result = generate_text(
             prompt,

@@ -15,7 +15,7 @@ from src.agent.loop import AgentControlLoop
 from src.evaluation.benchmark import get_all_benchmark_tasks
 from src.evaluation.evaluate_agents import create_standard_registry, get_task_oracle_decisions
 from src.hub.activity import log_event
-from src.hub.runtime import active_model_id, get_slot
+from src.hub.runtime import active_model_id, get_slot, load_model
 from src.safety.boundary import WorkspaceSandbox
 
 router = APIRouter(prefix="/api/agent", tags=["Agent"])
@@ -48,6 +48,12 @@ def _resolve_planner(req: AgentExecutionRequest, benchmark_task, decisions):
     planner_name = (req.planner or "auto").lower()
     model_id = req.model or active_model_id()
     slot = get_slot(model_id) if model_id else None
+    if slot is None and req.model:
+        # A model chosen on the Try page loads on demand, without becoming the active model.
+        try:
+            slot = load_model(req.model, activate=False)
+        except Exception:
+            slot = None
 
     if planner_name == "oracle" or (planner_name == "auto" and benchmark_task is not None):
         return DeterministicOraclePlanner(step_handlers=[lambda s, d=d: d for d in decisions]), "oracle"

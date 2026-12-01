@@ -2,7 +2,6 @@
 import {
   Home,
   MessageSquare,
-  ListChecks,
   Boxes,
   PlusCircle,
   Gauge,
@@ -13,6 +12,7 @@ import {
   Layers,
   Copy,
 } from 'lucide-react';
+
 
 const SECTIONS = [
   { items: [{ id: 'dashboard', label: 'Home', icon: Home }] },
@@ -28,10 +28,7 @@ const SECTIONS = [
   },
   {
     title: 'Try',
-    items: [
-      { id: 'chat', label: 'Chat', icon: MessageSquare },
-      { id: 'agent', label: 'Tasks', icon: ListChecks },
-    ],
+    items: [{ id: 'try', label: 'Try', icon: MessageSquare }],
   },
   {
     title: 'Manage',

@@ -1,15 +1,22 @@
 import React, { useEffect, useState } from 'react';
 
-export default function CodingAgentApp({ activeModel, modelsList }) {
+const PLANNERS = [
+  ['auto', 'Recommended: the built-in practice plan'],
+  ['oracle', 'Always use the built-in practice plan'],
+  ['hub', 'Let the model picked above plan each step'],
+];
+
+/** Runs a sandboxed agent job with the model picked on the Try page. */
+export default function CodingAgentApp({ target }) {
   const [tasks, setTasks] = useState([]);
   const [selectedTask, setSelectedTask] = useState('');
   const [customGoal, setCustomGoal] = useState('');
   const [showMore, setShowMore] = useState(false);
   const [mode, setMode] = useState('verified');
   const [planner, setPlanner] = useState('auto');
-  const [model, setModel] = useState(activeModel || '');
   const [isRunning, setIsRunning] = useState(false);
   const [result, setResult] = useState(null);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     fetch('/api/agent/tasks')
@@ -21,15 +28,12 @@ export default function CodingAgentApp({ activeModel, modelsList }) {
       .catch(() => {});
   }, []);
 
-  useEffect(() => {
-    if (activeModel) setModel(activeModel);
-  }, [activeModel]);
-
   const current = tasks.find((t) => t.task_id === selectedTask);
 
   const run = async () => {
     setIsRunning(true);
     setResult(null);
+    setError('');
     try {
       const res = await fetch('/api/agent/run', {
         method: 'POST',
@@ -39,13 +43,15 @@ export default function CodingAgentApp({ activeModel, modelsList }) {
           goal: customGoal,
           mode,
           planner,
-          model,
+          model: target || null,
           max_steps: 8,
         }),
       });
-      setResult(await res.json());
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'The run could not start.');
+      setResult(data);
     } catch (e) {
-      alert(e.message);
+      setError(e.message);
     } finally {
       setIsRunning(false);
     }
@@ -56,7 +62,7 @@ export default function CodingAgentApp({ activeModel, modelsList }) {
       <div className="card-panel">
         <h3>Pick a practice job</h3>
         <p className="hint" style={{ margin: '8px 0 14px' }}>
-          These are safe practice tasks. The agent works in a temporary folder and cannot touch the rest of your computer.
+          Safe practice tasks. The agent works in a temporary folder and cannot touch the rest of your computer.
         </p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {tasks.map((t) => (
@@ -68,7 +74,7 @@ export default function CodingAgentApp({ activeModel, modelsList }) {
             >
               <span>
                 <strong>{t.name}</strong>
-                <span className="nav-sub">{t.category}</span>
+                <span style={{ display: 'block', fontSize: '0.75rem', fontWeight: 400, opacity: 0.75, marginTop: 2 }}>{t.category}</span>
               </span>
             </button>
           ))}
@@ -80,17 +86,11 @@ export default function CodingAgentApp({ activeModel, modelsList }) {
         </button>
         {showMore && (
           <div>
-            <label className="field-label">Your own goal (optional)</label>
+            <label className="field-label">Your own goal (optional, replaces the job above)</label>
             <textarea className="form-textarea" rows={3} value={customGoal} onChange={(e) => setCustomGoal(e.target.value)} />
-            <label className="field-label">How it should work</label>
+            <label className="field-label">How each step is chosen</label>
             <select className="form-select" value={planner} onChange={(e) => setPlanner(e.target.value)}>
-              <option value="auto">Recommended (built-in practice plan)</option>
-              <option value="oracle">Always use the practice plan</option>
-              <option value="active">Let the current model decide</option>
-            </select>
-            <label className="field-label">Model</label>
-            <select className="form-select" value={model} onChange={(e) => setModel(e.target.value)}>
-              {(modelsList || []).map((m) => <option key={m.id || m} value={m.id || m}>{m.name || m}</option>)}
+              {PLANNERS.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
             </select>
             <label className="field-label">Check the result?</label>
             <select className="form-select" value={mode} onChange={(e) => setMode(e.target.value)}>
@@ -101,7 +101,8 @@ export default function CodingAgentApp({ activeModel, modelsList }) {
           </div>
         )}
 
-        <button className="btn btn-primary" style={{ width: '100%', marginTop: 16 }} disabled={isRunning} onClick={run}>
+        {error && <div className="notice error" style={{ marginTop: 12 }}>{error}</div>}
+        <button className="btn btn-primary" style={{ width: '100%', marginTop: 16 }} disabled={isRunning || !target} onClick={run}>
           {isRunning ? 'Working…' : 'Start'}
         </button>
       </div>

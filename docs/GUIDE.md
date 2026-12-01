@@ -1,6 +1,6 @@
 # Using Intelligence Hub
 
-This is a local workshop. You include models and datasets, train local checkpoints, watch this machine’s memory, and try the result in Chat, Tasks, or another app via `/v1`.
+This is a local workshop. You include models and datasets, train local checkpoints, watch this machine’s memory, and try the result on **Try** (chat or practice tasks), or in another app via `/v1`.
 
 Open **http://localhost:3000** after both the API (port 8000) and the UI (port 3000) are running. See [DEPLOYMENT.md](DEPLOYMENT.md) for install steps.
 
@@ -35,7 +35,7 @@ Datasets + Domain ───────────► Instance (domain expert, 
 |---|---|
 | **In the library** | Listed under Models. Local checkpoints live in `results/checkpoints/`. Hugging Face and Ollama entries are registered here too. |
 | **In memory** | Loaded so it can answer. Uses RAM and, if present, GPU. Manage this on **Resources**. |
-| **In use (active)** | Chat, Tasks, and `/v1` go through this one until you change it. |
+| **In use (active)** | Connect and `/v1` go through this one until you change it. Try starts on it, but testing another model there does not change it. |
 
 **Use this** on Models loads it and makes it active. **Unload** (Models) or **Release** (Resources) frees its memory.
 
@@ -158,16 +158,21 @@ Rules worth knowing:
 
 ---
 
-## Chat and Tasks
+## Try
 
-**Chat** talks to the **active** model. Switch models from the header or the Chat dropdown.
+**Try** is a playground for any model or instance. Pick one at the top; every mode below uses that choice. Testing never changes the **active** model (the one Connect and `/v1` use). When you want a model to be the active one, press **Make this the active model**.
 
-**Tasks** runs a sandboxed agent:
+| Mode | What it does |
+|---|---|
+| **Chat** | A conversation with the picked model. A new model starts a new conversation. |
+| **Complete** | Sends your text as-is, with no chat template. This is how a base model is meant to be used. Ctrl+Enter continues. |
+| **Compare** | Sends one prompt to two models side by side, as raw continuation or as a chat turn. |
+| **Practice tasks** | Runs a sandboxed agent job. The default plan is built in; choose "Let the model plan each step" to test the picked model as the agent. |
+| **Domain check** | Runs a domain's practice tasks on the picked model, the same way the Domains page does. The result is saved as a run on that domain, so you can compare models on the same tasks. |
 
-- Built-in practice jobs use a **deterministic oracle** unless you set the planner to **Active** and have an instruct model loaded.
-- A custom goal with no capable planner only inspects the workspace and tells you to load an instruct model.
+Small models trained here will produce poor text, and a plan from a model that was never trained to follow a tool format will fail. The results show that honestly; they are not a bug.
 
-Chat and Tasks are playgrounds. Other products should call the gateway.
+Try is a playground. Other products should call the gateway.
 
 ---
 

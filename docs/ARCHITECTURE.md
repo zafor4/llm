@@ -32,7 +32,7 @@ Hub core
 
 ### UI (`frontend/`)
 
-Single-page app. Pages map 1:1 to workshop jobs: Home, Models, Instances, Datasets, Domains, Resources, Train, Chat, Tasks, Connect, Health.
+Single-page app. Pages map 1:1 to workshop jobs: Home, Models, Instances, Datasets, Domains, Resources, Train, Try (a playground for any model or instance: chat, complete, compare, practice tasks, domain check), Connect, Health.
 
 Shared pieces: `DatasetPicker` (multi-dataset selection) and `ResourceAllocation` (device, threads, GPU share) are used by both Train and Instances.
 

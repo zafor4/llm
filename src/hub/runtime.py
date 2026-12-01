@@ -220,7 +220,8 @@ def generate_text(
     slot = get_slot(model_id)
     if slot is None:
         if model_id:
-            slot = load_model(model_id)
+            # Testing a model must not switch the model used by Chat, Tasks and /v1.
+            slot = load_model(model_id, activate=False)
         elif _ACTIVE_ID:
             slot = get_slot(_ACTIVE_ID)
     if slot is None:

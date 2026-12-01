@@ -63,7 +63,7 @@ export default function ChatbotApp({ activeModel, modelsList, setActiveModel, on
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 130px)', maxWidth: 820, margin: '0 auto' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 200px)', maxWidth: 820, margin: '0 auto' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, marginBottom: 12, flexWrap: 'wrap' }}>
         <label className="field-label" style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
           Talking to

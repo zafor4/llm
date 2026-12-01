@@ -317,19 +317,19 @@
   "created_at": 1796137560.4432487,
   "updated_at": 1796137560.4432487,
   "last_run": {
-    "id": "6c88c2efd5",
-    "planner": "reference",
+    "id": "1706e14506",
+    "planner": "sample-base",
     "spec_hash": "5514a9b70f60",
-    "created_at": 1796137560.4573045,
+    "created_at": 1796138548.61155,
     "summary": {
       "tasks": 4,
-      "passed": 4,
-      "pass_rate": 1.0,
-      "avg_steps": 2.5,
-      "tool_success_rate": 1.0,
-      "format_error_rate": 0.0
+      "passed": 0,
+      "pass_rate": 0.0,
+      "avg_steps": 1.0,
+      "tool_success_rate": 0.0,
+      "format_error_rate": 1.0
     },
     "cancelled": false,
-    "exported_dataset": "sample-agent-traces"
+    "exported_dataset": null
   }
 }
