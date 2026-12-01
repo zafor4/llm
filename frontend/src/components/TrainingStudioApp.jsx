@@ -1,4 +1,6 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
+import DatasetPicker from './DatasetPicker';
+import ResourceAllocation, { DEFAULT_ALLOCATION, allocationPayload } from './ResourceAllocation';
 
 const PRESETS = [
   { id: 'quick', label: 'Quick try', steps: 50, hint: 'A few minutes. Good for a test.' },
@@ -20,10 +22,22 @@ export default function TrainingStudioApp({ onModelTrained, modelsList, continue
   const [lr, setLr] = useState(0.0005);
   const [maxSteps, setMaxSteps] = useState(100);
   const [datasets, setDatasets] = useState([]);
-  const [datasetId, setDatasetId] = useState(datasetTarget || '');
+  const [datasetIds, setDatasetIds] = useState(datasetTarget ? [datasetTarget] : []);
+  const [allocation, setAllocation] = useState(DEFAULT_ALLOCATION);
   const [trainingStatus, setTrainingStatus] = useState(null);
   const [isTraining, setIsTraining] = useState(false);
   const [jobs, setJobs] = useState([]);
+
+  useEffect(() => {
+    // The default name must not collide with a model that already exists.
+    const taken = new Set((modelsList || []).map((m) => m.id));
+    setModelName((current) => {
+      if (current !== 'My-First-Model' || !taken.has(current)) return current;
+      let n = 2;
+      while (taken.has(`My-First-Model-${n}`)) n += 1;
+      return `My-First-Model-${n}`;
+    });
+  }, [modelsList]);
 
   useEffect(() => {
     if (continueTarget) {
@@ -39,13 +53,13 @@ export default function TrainingStudioApp({ onModelTrained, modelsList, continue
       .then((d) => {
         const rows = d.datasets || [];
         setDatasets(rows);
-        setDatasetId((current) => current || datasetTarget || rows[0]?.id || '');
+        setDatasetIds((current) => (current.length ? current : datasetTarget ? [datasetTarget] : rows[0] ? [rows[0].id] : []));
       })
       .catch(() => {});
   }, [datasetTarget]);
 
   useEffect(() => {
-    if (datasetTarget) setDatasetId(datasetTarget);
+    if (datasetTarget) setDatasetIds((current) => (current.includes(datasetTarget) ? current : [...current, datasetTarget]));
   }, [datasetTarget]);
 
   useEffect(() => {
@@ -88,9 +102,9 @@ export default function TrainingStudioApp({ onModelTrained, modelsList, continue
           n_embd: dim,
           block_size: blockSize,
           learning_rate: lr,
-          batch_size: 16,
           max_steps: maxSteps,
-          dataset_id: datasetId || null,
+          dataset_ids: datasetIds,
+          ...allocationPayload(allocation),
         }),
       });
       const data = await res.json();
@@ -109,7 +123,6 @@ export default function TrainingStudioApp({ onModelTrained, modelsList, continue
   return (
     <div className="split-2">
       <div className="card-panel">
-        <h3>New training job</h3>
         <label className="field-label">What kind of job?</label>
         <div style={{ display: 'flex', gap: 8 }}>
           <button className={`btn ${mode === 'scratch' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setMode('scratch')}>New model</button>
@@ -143,20 +156,16 @@ export default function TrainingStudioApp({ onModelTrained, modelsList, continue
           ))}
         </div>
 
-        <label className="field-label">Dataset</label>
-        <select className="form-select" value={datasetId} onChange={(e) => setDatasetId(e.target.value)}>
-          {datasets.map((d) => (
-            <option key={d.id} value={d.id}>
-              {d.name} · {d.sample_count} samples
-            </option>
-          ))}
-        </select>
-        <p className="hint" style={{ marginTop: 6 }}>
-          Local models train on whatever you pick here. Include more data from Datasets first.
+        <label className="field-label">Datasets</label>
+        <DatasetPicker datasets={datasets} selected={datasetIds} onChange={setDatasetIds} onNeedDataset={onNeedDataset} disabled={isTraining} />
+
+        <div style={{ marginTop: 14 }}>
+          <ResourceAllocation value={allocation} onChange={setAllocation} disabled={isTraining} />
+        </div>
+
+        <p className="hint" style={{ marginTop: 10 }}>
+          The finished model is saved as a <strong>base</strong>. To make a version for one domain, create an instance of it on the Instances page.
         </p>
-        <button className="btn btn-secondary" style={{ marginTop: 8 }} type="button" onClick={() => onNeedDataset?.()}>
-          Include another dataset
-        </button>
 
         <button className="btn btn-secondary" style={{ marginTop: 12 }} onClick={() => setShowAdvanced(!showAdvanced)}>
           {showAdvanced ? 'Hide extra settings' : 'Show extra settings'}
@@ -173,7 +182,7 @@ export default function TrainingStudioApp({ onModelTrained, modelsList, continue
         )}
 
         <div style={{ display: 'flex', gap: 8, marginTop: 16 }}>
-          <button className="btn btn-primary" disabled={isTraining} onClick={start}>
+          <button className="btn btn-primary" disabled={isTraining || datasetIds.length === 0} onClick={start}>
             {isTraining ? 'Training…' : 'Start training'}
           </button>
           {isTraining && (
@@ -183,6 +192,7 @@ export default function TrainingStudioApp({ onModelTrained, modelsList, continue
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+        {(isTraining || (trainingStatus?.status && trainingStatus.status !== 'IDLE')) && (
         <div className="card-panel">
           <div className="hint">{trainingStatus?.status || 'Waiting'}</div>
           <h3 style={{ margin: '4px 0 12px' }}>{trainingStatus?.model_name || modelName}</h3>
@@ -196,6 +206,7 @@ export default function TrainingStudioApp({ onModelTrained, modelsList, continue
           </div>
           {trainingStatus?.error_message && <p className="notice error" style={{ marginTop: 12 }}>{trainingStatus.error_message}</p>}
         </div>
+        )}
         <div className="card-panel">
           <h3 style={{ marginBottom: 10 }}>Recent jobs</h3>
           {jobs.length === 0 && <p className="hint">Nothing trained yet.</p>}
@@ -203,6 +214,7 @@ export default function TrainingStudioApp({ onModelTrained, modelsList, continue
             <div key={j.job_id} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid var(--border-subtle)' }}>
               <span>
                 {j.model_name}
+                {j.instance_id ? <span className="hint"> · instance</span> : null}
                 {j.dataset_name ? <span className="hint"> · {j.dataset_name}</span> : null}
               </span>
               <span className="hint">{j.status === 'COMPLETED' ? 'Done' : j.status}</span>

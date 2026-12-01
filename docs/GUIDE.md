@@ -6,6 +6,29 @@ Open **http://localhost:3000** after both the API (port 8000) and the UI (port 3
 
 ---
 
+## Want to see it with data first?
+
+On **Home** (or the empty Instances and Domains pages) press **Load sample data**. In about half a minute it adds four small datasets, a support-desk domain with a saved run, a tiny base model, and an instance of that base specialized twice, so you can see versions, rollback, and before/after scores. The models are tiny, so their text quality is poor; the point is to see how each page looks and works. **Remove sample data** deletes only what the sample created.
+
+---
+
+## How the pieces fit
+
+```
+Datasets ──► Train a base ──► Base (stable, locked)
+                                   │  replicate
+                                   ▼
+Datasets + Domain ───────────► Instance (domain expert, versioned)
+```
+
+1. **Datasets** hold any training data. Every job can blend several of them.
+2. **Train** builds a **base**: a model made from scratch or continued from another. It is kept stable.
+3. **Instances** are replicas of a base. Each one is specialized for a domain and keeps numbered versions.
+4. **Domains** describe a field's tools and practice tasks, so an instance can be measured, not just trained.
+5. **Resources** are chosen per job: device, CPU threads, GPU memory share, batch size.
+
+---
+
 ## Three states of a model
 
 | State | Meaning |
@@ -14,7 +37,7 @@ Open **http://localhost:3000** after both the API (port 8000) and the UI (port 3
 | **In memory** | Loaded so it can answer. Uses RAM and, if present, GPU. Manage this on **Resources**. |
 | **In use (active)** | Chat, Tasks, and `/v1` go through this one until you change it. |
 
-**Use this** on Models (or include + activate on Resources) loads it and makes it active.
+**Use this** on Models loads it and makes it active. **Unload** (Models) or **Release** (Resources) frees its memory.
 
 ---
 
@@ -42,7 +65,7 @@ You can paste text, upload a file, or point at a file or folder on this computer
 | `.csv`, `.tsv` | Same field names as columns |
 | Folder | Every supported file inside it is merged |
 
-Mark the **kind** so later sectors can stay separate: General, Language, Code, Conversation.
+Mark the **kind** so later sectors can stay separate: General, Language, Code, Conversation, Agent traces.
 
 Included data is stored under `results/datasets/<id>/samples.jsonl`. **Train with this** opens Train with that dataset selected.
 
@@ -50,18 +73,88 @@ The library always has **Built-in code algorithms**. Use your own data when you 
 
 ---
 
-## Train a local model
+## Domains
+
+**Domains** is where you describe a field (shop support, a course platform, anything) and measure how well a model works in it.
+
+A domain holds:
+
+- **Tools** the agent may call, for example `get_order` or `cancel_order`. They run against sample data kept in memory, so nothing outside the run is touched.
+- **Tasks**: a goal plus what must be true for it to pass (which tools were called or avoided, what the answer must mention, what the data must look like afterwards).
+- **Reference plans** (optional): the correct sequence of steps for a task.
+
+**New domain** opens a working example you can edit. **Check** lists every problem in the spec before saving.
+
+On the **Evaluate** tab, run the tasks with **Reference plans** to prove the tasks can be solved, or pick a model to see how it does. You get a pass rate, how often tools worked, how often the model broke the JSON format, and every step it took.
+
+**Save passing attempts as a dataset** turns the successful runs into an *Agent traces* dataset. Use it on the Train page.
+
+Limits to know about:
+
+- A model must answer in the JSON action format. Very small models usually fail this, and the score shows it.
+- Agent prompts are long, so a SmallGPT checkpoint with a short context cannot read them. Reference plans and Hugging Face or Ollama models are the realistic players today.
+- Link a domain to an instance on the Instances page. Training the instance is covered below.
+
+---
+
+## Train a base model
 
 **Train** only trains **SmallGPT** (this hub’s compact Transformer). It does not fine-tune Hugging Face or Ollama weights.
 
 1. **New model** — pick size (extra settings) and a name for the result.
-2. **Improve one I have** — start from a local checkpoint. Architecture comes from that checkpoint; only the dataset and steps change.
-3. Choose a **dataset** from the library.
-4. Start the job. Watch step, validation perplexity, and speed. **Stop** cancels the run.
+2. **Improve one I have** — start from a local checkpoint. The result is saved as a **new** base; the one you started from is not changed.
+3. Tick one or more **datasets**. Several are blended into one training set.
+4. Set **resources for this job** (see below), then start. Watch step, validation perplexity, and speed. **Stop** cancels the run.
+
+The finished model is a **base**. A name that already exists, or that belongs to a locked base or an instance, is refused so nothing stable is overwritten.
+
+### Resources for a job
+
+| Setting | What it does |
+|---|---|
+| Run on | Automatic, CPU, or GPU. Choosing GPU on a machine without one is an error, not a silent switch to CPU |
+| Batch size | Larger uses more memory and trains faster per step |
+| CPU threads | Limits how many CPU threads the job may use, so the rest of the machine stays responsive |
+| GPU memory share | Caps how much GPU memory the job may take, leaving room for loaded models |
+| Mixed precision | Faster maths on a GPU |
+
+Limits apply for the length of the job and are released afterwards. Only one training job runs at a time.
 
 When it finishes, the new folder is in the model library. **Use this** before you chat.
 
 A small model learns what the dataset contains. Code-only data continues as code. Conversation data is required if you want greetings and short replies — quality will still be limited on a few-million-parameter network. For product-style chat, include an instruct model.
+
+---
+
+## Instances: domain experts made from a base
+
+**Instances → New instance.** Pick a base, name the instance, and link a domain (or just describe it, for example “E-commerce”).
+
+Creating an instance:
+
+- copies the base’s weights into a new model, so the base stays exactly as it is;
+- **locks** the base and records a fingerprint of its weights. **Bases → Check it is unchanged** compares against that fingerprint at any time;
+- starts the instance at version 1.
+
+**Specialize** trains the instance:
+
+1. Tick the **domain datasets**.
+2. Optionally pick a **replay dataset** and a share (for example 25%). That share of the training set comes from the replay data, which helps the instance keep what it already knew.
+3. Choose steps, a learning rate (smaller values protect old skills), and resources.
+
+Each finished run becomes a new **version** and shows two checks, both “lower is better”:
+
+- **Domain fit** — how well the model predicts held-out domain data, before and after.
+- **Old skills check** — the same for held-out replay data (or the data the base was trained on). A ratio near 1 means old skills survived; a large ratio means the instance forgot.
+
+If you **stop** a run or it fails, the instance returns to exactly how it was. **Versions → Switch to this** rolls back to any earlier version and you can switch forward again.
+
+Rules worth knowing:
+
+- Only models trained here can be replicated. Hugging Face and Ollama models appear under Bases but cannot be replicated yet; they need an adapter backend that is not built.
+- A base with instances cannot be unlocked or deleted until the instances are deleted.
+- Instances are full copies, so each uses as much disk as its base. SmallGPT models are small, so this is cheap today.
+- The quality checks measure next-token prediction, not agent reliability. Use **Domains** to measure tool use. A SmallGPT’s short context cannot hold agent prompts, so agentic domain training needs a larger base.
 
 ---
 
@@ -94,9 +187,8 @@ If you send a Bearer token, it must match a key issued here.
 
 **Resources** shows CPU, RAM, and GPU, what is loaded, and whether a training job is running.
 
-- **Include** — load a library model into memory
-- **Activate** — make a loaded model the one in use
-- **Release** / **Release all** — free memory
+- **Use this** — make a loaded model the one in use (load new models from the Models page)
+- **Release** / **Release everything** — free memory
 - **Free cache** — drop unused GPU cache
 
 ---

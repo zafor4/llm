@@ -27,7 +27,8 @@
       "relative_path": "results/checkpoints/Custom-GPT-Micro",
       "weight_file": "best_model.pt",
       "updated_at": 1792839096.6010404,
-      "created_at": 1792858440.3372192
+      "created_at": 1796137394.1678774,
+      "role": "base"
     },
     "GPT-Micro-128": {
       "id": "GPT-Micro-128",
@@ -56,7 +57,8 @@
       "relative_path": "results/checkpoints/GPT-Micro-128",
       "weight_file": "best_model.pt",
       "updated_at": 1792325505.819839,
-      "created_at": 1792858440.3372192
+      "created_at": 1796137394.1678774,
+      "role": "base"
     },
     "GPT-Mini-256": {
       "id": "GPT-Mini-256",
@@ -85,7 +87,8 @@
       "relative_path": "results/checkpoints/GPT-Mini-256",
       "weight_file": "best_model.pt",
       "updated_at": 1792325518.3475773,
-      "created_at": 1792858440.3372192
+      "created_at": 1796137394.1678774,
+      "role": "base"
     },
     "GPT-Mini-512": {
       "id": "GPT-Mini-512",
@@ -114,7 +117,8 @@
       "relative_path": "results/checkpoints/GPT-Mini-512",
       "weight_file": "best_model.pt",
       "updated_at": 1792325564.738496,
-      "created_at": 1792858440.3372192
+      "created_at": 1796137394.1678774,
+      "role": "base"
     },
     "GPT-Small-256": {
       "id": "GPT-Small-256",
@@ -143,7 +147,8 @@
       "relative_path": "results/checkpoints/GPT-Small-256",
       "weight_file": "best_model.pt",
       "updated_at": 1792325540.4459407,
-      "created_at": 1792858440.3372192
+      "created_at": 1796137394.1678774,
+      "role": "base"
     },
     "My-First-Model": {
       "id": "My-First-Model",
@@ -172,8 +177,163 @@
       "relative_path": "results/checkpoints/My-First-Model",
       "weight_file": "best_model.pt",
       "updated_at": 1792858662.8181038,
-      "created_at": 1792858662.8231053
+      "created_at": 1796137394.1678774,
+      "role": "base"
+    },
+    "sample-base": {
+      "id": "sample-base",
+      "name": "sample-base",
+      "provider": "local",
+      "kind": "smallgpt",
+      "status": "ready",
+      "capabilities": [
+        "chat",
+        "complete",
+        "finetune"
+      ],
+      "device_hint": "local-weights",
+      "origin": "sample-base",
+      "notes": "",
+      "tags": [
+        "local",
+        "smallgpt"
+      ],
+      "metrics": {
+        "val_perplexity": 7.329212964555734,
+        "last_step": 120,
+        "file_size_mb": 0.53
+      },
+      "path": "C:\\Users\\CSE-TECH-04\\Desktop\\zafor\\projects\\llm\\results\\checkpoints\\sample-base",
+      "relative_path": "results/checkpoints/sample-base",
+      "weight_file": "best_model.pt",
+      "updated_at": 1796137569.060841,
+      "created_at": 1796137564.0471475,
+      "role": "base",
+      "locked": true,
+      "lock": {
+        "sha1": "0e017df8022c191445d2d791ebfa5a5a3eaae50b",
+        "at": 1796137569.156335,
+        "reason": "replicated as 'sample-shop-assistant'"
+      }
+    },
+    "sample-shop-assistant": {
+      "id": "sample-shop-assistant",
+      "name": "sample-shop-assistant",
+      "provider": "local",
+      "kind": "smallgpt",
+      "status": "ready",
+      "capabilities": [
+        "chat",
+        "complete",
+        "finetune"
+      ],
+      "device_hint": "local-weights",
+      "origin": "sample-shop-assistant",
+      "notes": "Created by the sample workspace.",
+      "tags": [
+        "local",
+        "smallgpt"
+      ],
+      "metrics": {
+        "val_perplexity": 14.061080635484975,
+        "last_step": 80,
+        "file_size_mb": 0.53
+      },
+      "path": "C:\\Users\\CSE-TECH-04\\Desktop\\zafor\\projects\\llm\\results\\checkpoints\\sample-shop-assistant",
+      "relative_path": "results/checkpoints/sample-shop-assistant",
+      "weight_file": "best_model.pt",
+      "updated_at": 1796137575.038911,
+      "created_at": 1796137569.1968596,
+      "role": "instance",
+      "instance": {
+        "base_id": "sample-base",
+        "base_name": "sample-base",
+        "base_sha1": "0e017df8022c191445d2d791ebfa5a5a3eaae50b",
+        "domain_id": "sample-support-desk",
+        "domain_name": "Sample: support desk",
+        "domain_label": "Sample: support desk",
+        "version": 3,
+        "versions": [
+          {
+            "version": 1,
+            "parent": null,
+            "created_at": 1796137569.2437134,
+            "note": "Replica of sample-base",
+            "snapshot": true,
+            "datasets": [],
+            "metrics": {}
+          },
+          {
+            "version": 2,
+            "parent": 1,
+            "created_at": 1796137575.0910115,
+            "snapshot": true,
+            "note": "Specialized on Sample: shop orders and policies",
+            "datasets": [
+              "sample-shop"
+            ],
+            "steps": 80,
+            "learning_rate": 0.002,
+            "replay": {
+              "dataset_id": "sample-general",
+              "ratio": 0.25,
+              "samples": 31
+            },
+            "allocation": {
+              "device": "cpu",
+              "requested_device": "cpu",
+              "cpu_threads": null,
+              "gpu_memory_fraction": null,
+              "mixed_precision": false
+            },
+            "metrics": {
+              "domain_ppl_before": 201.739,
+              "reference_dataset": "sample-general",
+              "reference_ppl_before": 6.343,
+              "domain_ppl_after": 6.346,
+              "reference_ppl_after": 9.455,
+              "retention_ratio": 1.491,
+              "best_val_loss": 1.847856879234314
+            }
+          },
+          {
+            "version": 3,
+            "parent": 2,
+            "created_at": 1796137581.121483,
+            "snapshot": false,
+            "note": "Specialized on Sample: shop orders and policies + Sample agent traces",
+            "datasets": [
+              "sample-shop",
+              "sample-agent-traces"
+            ],
+            "steps": 80,
+            "learning_rate": 0.002,
+            "replay": {
+              "dataset_id": "sample-chat",
+              "ratio": 0.25,
+              "samples": 34
+            },
+            "allocation": {
+              "device": "cpu",
+              "requested_device": "cpu",
+              "cpu_threads": null,
+              "gpu_memory_fraction": null,
+              "mixed_precision": false
+            },
+            "metrics": {
+              "domain_ppl_before": 340.1,
+              "reference_dataset": "sample-chat",
+              "reference_ppl_before": 67.958,
+              "domain_ppl_after": 14.061,
+              "reference_ppl_after": 17.836,
+              "retention_ratio": 0.262,
+              "best_val_loss": 2.6434107422828674
+            }
+          }
+        ],
+        "created_at": 1796137569.2437134
+      }
     }
   },
-  "updated_at": 1792991976.4035645
+  "updated_at": 1796138034.0325143
 }

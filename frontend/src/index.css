@@ -482,6 +482,56 @@ button.card-panel,
   background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
 }
 
+.step-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.step-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 210px;
+}
+
+.step-card.next {
+  border-color: rgba(59, 130, 246, 0.55);
+}
+
+.step-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+}
+
+.step-badge.done {
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+}
+
+.step-count {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.page-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 14px;
+}
+
 .nav-item .nav-sub {
   display: block;
   font-size: 0.7rem;

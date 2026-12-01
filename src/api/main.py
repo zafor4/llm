@@ -12,7 +12,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from src.api.routers import agent, benchmarks, chat, dashboard, datasets, gateway, models, resources, tests, trainer
+from src.api.routers import agent, benchmarks, chat, dashboard, datasets, domains, gateway, instances, models, resources, sample, tests, trainer
 from src.hub.activity import log_event
 from src.hub.datasets import ensure_builtin_datasets
 from src.hub.paths import RESULTS_DIR
@@ -37,6 +37,9 @@ app.include_router(dashboard.router)
 app.include_router(resources.router)
 app.include_router(models.router)
 app.include_router(datasets.router)
+app.include_router(domains.router)
+app.include_router(instances.router)
+app.include_router(sample.router)
 app.include_router(chat.router)
 app.include_router(agent.router)
 app.include_router(trainer.router)

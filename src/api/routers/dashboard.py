@@ -22,6 +22,8 @@ def get_system_vitals():
         {
             "checkpoints_count": sum(1 for m in models if m.get("provider") == "local"),
             "registered_models": len(models),
+            "instances_count": sum(1 for m in models if m.get("role") == "instance"),
+            "bases_count": sum(1 for m in models if m.get("role") != "instance"),
             "datasets_count": len(list_datasets()),
             "loaded_count": len(loaded_models()),
             "active_checkpoint": active_model_id(),

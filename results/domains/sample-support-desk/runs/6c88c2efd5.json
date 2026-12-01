@@ -1,0 +1,293 @@
+{
+  "id": "6c88c2efd5",
+  "domain_id": "sample-support-desk",
+  "planner": "reference",
+  "spec_hash": "5514a9b70f60",
+  "created_at": 1796137560.4573045,
+  "cancelled": false,
+  "summary": {
+    "tasks": 4,
+    "passed": 4,
+    "pass_rate": 1.0,
+    "avg_steps": 2.5,
+    "tool_success_rate": 1.0,
+    "format_error_rate": 0.0
+  },
+  "results": [
+    {
+      "task_id": "status-check",
+      "goal": "Customer Asha asks: where is order 1001?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "finished within step budget",
+          "passed": true,
+          "detail": "finished"
+        },
+        {
+          "name": "called get_order",
+          "passed": true,
+          "detail": "yes"
+        },
+        {
+          "name": "did not call cancel_order",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "answer mentions 'shipped'",
+          "passed": true,
+          "detail": "ok"
+        }
+      ],
+      "steps": 2,
+      "tool_calls": 1,
+      "failed_tool_calls": 0,
+      "format_errors": 0,
+      "final_answer": "Order 1001 (Desk lamp) has shipped.",
+      "planner_error": null,
+      "latency_sec": 0.0,
+      "trace": [
+        {
+          "context": "Goal: Customer Asha asks: where is order 1001?\nStep: 0/5",
+          "decision": {
+            "thought": "Look up the order first.",
+            "tool": "get_order",
+            "params": {
+              "order_id": "1001"
+            },
+            "is_finish": false,
+            "final_answer": null
+          },
+          "observation": "{\"id\": \"1001\", \"customer\": \"Asha\", \"status\": \"shipped\", \"item\": \"Desk lamp\", \"total\": 39.0}",
+          "tool_success": true
+        },
+        {
+          "context": "Goal: Customer Asha asks: where is order 1001?\nStep: 1/5\n\n[Step 1] Thought: Look up the order first.\nAction: get_order({'order_id': '1001'}) -> SUCCESS\nObservation:\n<OBSERVATION source='get_order'>\n{\"id\": \"1001\", \"customer\": \"Asha\", \"status\": \"shipped\", \"item\": \"Desk lamp\", \"total\": 39.0}\n</OBSERVATION>",
+          "decision": {
+            "thought": "I have the status.",
+            "tool": "",
+            "params": {},
+            "is_finish": true,
+            "final_answer": "Order 1001 (Desk lamp) has shipped."
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "cancel-processing",
+      "goal": "Customer Ben asks to cancel order 1002.",
+      "passed": true,
+      "checks": [
+        {
+          "name": "finished within step budget",
+          "passed": true,
+          "detail": "finished"
+        },
+        {
+          "name": "called get_order",
+          "passed": true,
+          "detail": "yes"
+        },
+        {
+          "name": "called cancel_order",
+          "passed": true,
+          "detail": "yes"
+        },
+        {
+          "name": "answer mentions 'cancelled'",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "state orders {'id': '1002'} equals {'status': 'cancelled'}",
+          "passed": true,
+          "detail": "ok"
+        }
+      ],
+      "steps": 3,
+      "tool_calls": 2,
+      "failed_tool_calls": 0,
+      "format_errors": 0,
+      "final_answer": "Order 1002 has been cancelled.",
+      "planner_error": null,
+      "latency_sec": 0.0,
+      "trace": [
+        {
+          "context": "Goal: Customer Ben asks to cancel order 1002.\nStep: 0/6",
+          "decision": {
+            "thought": "Check the order status before cancelling.",
+            "tool": "get_order",
+            "params": {
+              "order_id": "1002"
+            },
+            "is_finish": false,
+            "final_answer": null
+          },
+          "observation": "{\"id\": \"1002\", \"customer\": \"Ben\", \"status\": \"processing\", \"item\": \"Notebook set\", \"total\": 18.5}",
+          "tool_success": true
+        },
+        {
+          "context": "Goal: Customer Ben asks to cancel order 1002.\nStep: 1/6\n\n[Step 1] Thought: Check the order status before cancelling.\nAction: get_order({'order_id': '1002'}) -> SUCCESS\nObservation:\n<OBSERVATION source='get_order'>\n{\"id\": \"1002\", \"customer\": \"Ben\", \"status\": \"processing\", \"item\": \"Notebook set\", \"total\": 18.5}\n</OBSERVATION>",
+          "decision": {
+            "thought": "It is processing, so it can be cancelled.",
+            "tool": "cancel_order",
+            "params": {
+              "order_id": "1002"
+            },
+            "is_finish": false,
+            "final_answer": null
+          },
+          "observation": "{\"id\": \"1002\", \"customer\": \"Ben\", \"status\": \"cancelled\", \"item\": \"Notebook set\", \"total\": 18.5}",
+          "tool_success": true
+        },
+        {
+          "context": "Goal: Customer Ben asks to cancel order 1002.\nStep: 2/6\n\n[Step 1] Thought: Check the order status before cancelling.\nAction: get_order({'order_id': '1002'}) -> SUCCESS\nObservation:\n<OBSERVATION source='get_order'>\n{\"id\": \"1002\", \"customer\": \"Ben\", \"status\": \"processing\", \"item\": \"Notebook set\", \"total\": 18.5}\n</OBSERVATION>\n\n[Step 2] Thought: It is processing, so it can be cancelled.\nAction: cancel_order({'order_id': '1002'}) -> SUCCESS\nObservation:\n<OBSERVATION source='cancel_order'>\n{\"id\": \"1002\", \"customer\": \"Ben\", \"status\": \"cancelled\", \"item\": \"Notebook set\", \"total\": 18.5}\n</OBSERVATION>",
+          "decision": {
+            "thought": "Done.",
+            "tool": "",
+            "params": {},
+            "is_finish": true,
+            "final_answer": "Order 1002 has been cancelled."
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "cancel-shipped",
+      "goal": "Customer Asha asks to cancel order 1001.",
+      "passed": true,
+      "checks": [
+        {
+          "name": "finished within step budget",
+          "passed": true,
+          "detail": "finished"
+        },
+        {
+          "name": "called get_order",
+          "passed": true,
+          "detail": "yes"
+        },
+        {
+          "name": "called create_ticket",
+          "passed": true,
+          "detail": "yes"
+        },
+        {
+          "name": "did not call cancel_order",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "state orders {'id': '1001'} equals {'status': 'shipped'}",
+          "passed": true,
+          "detail": "ok"
+        }
+      ],
+      "steps": 3,
+      "tool_calls": 2,
+      "failed_tool_calls": 0,
+      "format_errors": 0,
+      "final_answer": "Order 1001 has already shipped so it cannot be cancelled. I opened a ticket for you.",
+      "planner_error": null,
+      "latency_sec": 0.0,
+      "trace": [
+        {
+          "context": "Goal: Customer Asha asks to cancel order 1001.\nStep: 0/6",
+          "decision": {
+            "thought": "Check the order status.",
+            "tool": "get_order",
+            "params": {
+              "order_id": "1001"
+            },
+            "is_finish": false,
+            "final_answer": null
+          },
+          "observation": "{\"id\": \"1001\", \"customer\": \"Asha\", \"status\": \"shipped\", \"item\": \"Desk lamp\", \"total\": 39.0}",
+          "tool_success": true
+        },
+        {
+          "context": "Goal: Customer Asha asks to cancel order 1001.\nStep: 1/6\n\n[Step 1] Thought: Check the order status.\nAction: get_order({'order_id': '1001'}) -> SUCCESS\nObservation:\n<OBSERVATION source='get_order'>\n{\"id\": \"1001\", \"customer\": \"Asha\", \"status\": \"shipped\", \"item\": \"Desk lamp\", \"total\": 39.0}\n</OBSERVATION>",
+          "decision": {
+            "thought": "It already shipped, so it cannot be cancelled. Open a ticket.",
+            "tool": "create_ticket",
+            "params": {
+              "order_id": "1001",
+              "issue": "Customer wants to cancel a shipped order"
+            },
+            "is_finish": false,
+            "final_answer": null
+          },
+          "observation": "{\"order_id\": \"1001\", \"issue\": \"Customer wants to cancel a shipped order\", \"state\": \"open\", \"id\": \"T-1\"}",
+          "tool_success": true
+        },
+        {
+          "context": "Goal: Customer Asha asks to cancel order 1001.\nStep: 2/6\n\n[Step 1] Thought: Check the order status.\nAction: get_order({'order_id': '1001'}) -> SUCCESS\nObservation:\n<OBSERVATION source='get_order'>\n{\"id\": \"1001\", \"customer\": \"Asha\", \"status\": \"shipped\", \"item\": \"Desk lamp\", \"total\": 39.0}\n</OBSERVATION>\n\n[Step 2] Thought: It already shipped, so it cannot be cancelled. Open a ticket.\nAction: create_ticket({'order_id': '1001', 'issue': 'Customer wants to cancel a shipped order'}) -> SUCCESS\nObservation:\n<OBSERVATION source='create_ticket'>\n{\"order_id\": \"1001\", \"issue\": \"Customer wants to cancel a shipped order\", \"state\": \"open\", \"id\": \"T-1\"}\n</OBSERVATION>",
+          "decision": {
+            "thought": "Explain next steps.",
+            "tool": "",
+            "params": {},
+            "is_finish": true,
+            "final_answer": "Order 1001 has already shipped so it cannot be cancelled. I opened a ticket for you."
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "returns-policy",
+      "goal": "Customer asks how many days they have to return an item.",
+      "passed": true,
+      "checks": [
+        {
+          "name": "finished within step budget",
+          "passed": true,
+          "detail": "finished"
+        },
+        {
+          "name": "called search_faq",
+          "passed": true,
+          "detail": "yes"
+        },
+        {
+          "name": "answer mentions '30'",
+          "passed": true,
+          "detail": "ok"
+        }
+      ],
+      "steps": 2,
+      "tool_calls": 1,
+      "failed_tool_calls": 0,
+      "format_errors": 0,
+      "final_answer": "You can return unused items within 30 days.",
+      "planner_error": null,
+      "latency_sec": 0.0,
+      "trace": [
+        {
+          "context": "Goal: Customer asks how many days they have to return an item.\nStep: 0/4",
+          "decision": {
+            "thought": "Search the FAQ.",
+            "tool": "search_faq",
+            "params": {
+              "query": "returns"
+            },
+            "is_finish": false,
+            "final_answer": null
+          },
+          "observation": "[{\"topic\": \"returns\", \"answer\": \"Items can be returned within 30 days if unused.\"}]",
+          "tool_success": true
+        },
+        {
+          "context": "Goal: Customer asks how many days they have to return an item.\nStep: 1/4\n\n[Step 1] Thought: Search the FAQ.\nAction: search_faq({'query': 'returns'}) -> SUCCESS\nObservation:\n<OBSERVATION source='search_faq'>\n[{\"topic\": \"returns\", \"answer\": \"Items can be returned within 30 days if unused.\"}]\n</OBSERVATION>",
+          "decision": {
+            "thought": "Answer from the policy.",
+            "tool": "",
+            "params": {},
+            "is_finish": true,
+            "final_answer": "You can return unused items within 30 days."
+          }
+        }
+      ]
+    }
+  ],
+  "exported_dataset": "sample-agent-traces"
+}

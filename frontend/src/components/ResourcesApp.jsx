@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+﻿import React, { useCallback, useEffect, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
 
 function Bar({ used, total }) {
@@ -56,23 +56,17 @@ export default function ResourcesApp({ onRefresh, onSelectModel }) {
 
   const host = board?.host || {};
   const assigned = board?.assigned || [];
-  const available = board?.available || [];
   const training = board?.training || {};
 
   return (
     <div>
       {notice && <div className={`notice ${notice.type}`}>{notice.text}</div>}
 
-      <div className="page-header">
-        <p className="page-lead" style={{ margin: 0 }}>
-          Watch this computer, put models on it, and take them off when you need space.
-          Chat and other apps only use the model marked In use.
-        </p>
+      <div className="page-toolbar">
         <button className="btn btn-secondary" onClick={load}><RefreshCw size={14} /> Refresh</button>
       </div>
 
-      <h3 style={{ fontFamily: 'var(--font-display)', marginBottom: 10 }}>This computer</h3>
-      <div className="stat-grid" style={{ marginBottom: 22 }}>
+      <div className="stat-grid" style={{ marginBottom: 18 }}>
         <div className="card-panel">
           <div className="hint">Graphics memory (GPU)</div>
           <strong>{host.cuda_available ? `${host.vram_used_mb || 0} / ${host.vram_total_mb || 0} MB` : 'No GPU — using CPU'}</strong>
@@ -117,12 +111,12 @@ export default function ResourcesApp({ onRefresh, onSelectModel }) {
         </div>
       </div>
 
-      <h3 style={{ fontFamily: 'var(--font-display)', marginBottom: 8 }}>On this computer now</h3>
-      <p className="hint" style={{ marginBottom: 12 }}>These models are using memory. You can make one In use, or release it.</p>
-      <div className="model-grid" style={{ marginBottom: 22 }}>
+      <h3 style={{ fontFamily: 'var(--font-display)', marginBottom: 8 }}>Loaded models</h3>
+      <p className="hint" style={{ marginBottom: 12 }}>These models are using memory. Release one to free space. Load more from the Models page.</p>
+      <div className="model-grid">
         {assigned.length === 0 && (
           <div className="card-panel empty-state" style={{ gridColumn: '1 / -1' }}>
-            <p>Nothing is loaded. Include a model from the list below.</p>
+            <p>Nothing is loaded. Open Models and press “Use this” on one.</p>
           </div>
         )}
         {assigned.map((m) => {
@@ -149,40 +143,6 @@ export default function ResourcesApp({ onRefresh, onSelectModel }) {
             </div>
           );
         })}
-      </div>
-
-      <h3 style={{ fontFamily: 'var(--font-display)', marginBottom: 8 }}>Include a model</h3>
-      <p className="hint" style={{ marginBottom: 12 }}>
-        These are in your library but not using this computer yet. Include one to put it in memory.
-      </p>
-      <div className="model-grid">
-        {available.length === 0 && (
-          <div className="card-panel empty-state" style={{ gridColumn: '1 / -1' }}>
-            <p>Every model in your library is already included, or the library is empty.</p>
-          </div>
-        )}
-        {available.map((m) => (
-          <div key={m.id} className="card-panel">
-            <h3>{m.name}</h3>
-            <p className="hint">{m.provider === 'local' ? 'Trained here' : m.provider} · not in memory</p>
-            <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
-              <button
-                className="btn btn-primary"
-                disabled={!!busy}
-                onClick={() => post('/api/resources/include', { model_name: m.id, activate: true }, `${m.name} is included and in use.`)}
-              >
-                Include and use
-              </button>
-              <button
-                className="btn btn-secondary"
-                disabled={!!busy}
-                onClick={() => post('/api/resources/include', { model_name: m.id, activate: false }, `${m.name} is included in memory.`)}
-              >
-                Include only
-              </button>
-            </div>
-          </div>
-        ))}
       </div>
     </div>
   );

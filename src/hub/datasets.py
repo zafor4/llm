@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import time
@@ -36,7 +37,9 @@ def _load_store() -> Dict[str, Any]:
 def _save_store(store: Dict[str, Any]) -> None:
     ensure_hub_dirs()
     store["updated_at"] = time.time()
-    DATASETS_REGISTRY_PATH.write_text(json.dumps(store, indent=2), encoding="utf-8")
+    tmp = DATASETS_REGISTRY_PATH.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(store, indent=2), encoding="utf-8")
+    os.replace(tmp, DATASETS_REGISTRY_PATH)  # readers never see a partial file
 
 
 def _slug(name: str) -> str:

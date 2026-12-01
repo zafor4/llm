@@ -20,6 +20,41 @@ class AgentDecision:
     tool_params: Dict[str, Any]
     is_finish: bool = False
     final_answer: Optional[str] = None
+    format_error: bool = False
+
+
+PLANNER_PROMPT_SUFFIX = "Next action JSON:"
+
+
+def build_planner_prompt(system_prompt: str, tool_schemas: List[Dict[str, Any]], context: str) -> str:
+    """The exact prompt a hub planner sends to a model.
+
+    Domain traces are written with this same function, so what a model is trained on
+    matches what it sees when it plans at run time.
+    """
+    tools_str = json.dumps(tool_schemas, indent=2)
+    return (
+        f"{system_prompt}\n\n"
+        f"Available tools:\n{tools_str}\n\n"
+        "Respond ONLY with a JSON object:\n"
+        '{"thought":"...","tool":"tool_name","params":{},"is_finish":false,"final_answer":null}\n\n'
+        f"Current task state:\n{context}\n\n"
+        f"{PLANNER_PROMPT_SUFFIX}"
+    )
+
+
+def decision_to_json(decision: "AgentDecision") -> str:
+    """Serialize a decision in the exact shape `parse_agent_json` reads."""
+    return json.dumps(
+        {
+            "thought": decision.thought,
+            "tool": decision.tool_name or "",
+            "params": decision.tool_params or {},
+            "is_finish": bool(decision.is_finish),
+            "final_answer": decision.final_answer,
+        },
+        ensure_ascii=False,
+    )
 
 
 class BaseAgentLLM:
@@ -145,6 +180,7 @@ def parse_agent_json(text: str) -> AgentDecision:
         tool_params={},
         is_finish=True,
         final_answer=f"Execution halted due to formatting error: {text}",
+        format_error=True,
     )
 
 
@@ -163,15 +199,7 @@ class HubRuntimePlanner(BaseAgentLLM):
         from src.hub.runtime import generate_text
 
         context = state.get_context_summary()
-        tools_str = json.dumps(tool_schemas, indent=2)
-        prompt = (
-            f"{system_prompt}\n\n"
-            f"Available tools:\n{tools_str}\n\n"
-            "Respond ONLY with a JSON object:\n"
-            '{"thought":"...","tool":"tool_name","params":{},"is_finish":false,"final_answer":null}\n\n'
-            f"Current task state:\n{context}\n\n"
-            "Next action JSON:"
-        )
+        prompt = build_planner_prompt(system_prompt, tool_schemas, context)
         result = generate_text(
             prompt,
             model_id=self.model_id,

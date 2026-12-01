@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
 
 const SECTORS = [
@@ -6,9 +6,11 @@ const SECTORS = [
   { id: 'language', label: 'Language' },
   { id: 'code', label: 'Code' },
   { id: 'chat', label: 'Conversation' },
+  { id: 'agent', label: 'Agent traces' },
 ];
 
 export default function DatasetsApp({ onUseForTraining }) {
+  const [ready, setReady] = useState(false);
   const [datasets, setDatasets] = useState([]);
   const [tab, setTab] = useState('yours');
   const [includeMode, setIncludeMode] = useState('paste');
@@ -29,6 +31,7 @@ export default function DatasetsApp({ onUseForTraining }) {
     if (!res.ok) return;
     const data = await res.json();
     setDatasets(data.datasets || []);
+    setReady(true);
   };
 
   useEffect(() => {
@@ -168,22 +171,18 @@ export default function DatasetsApp({ onUseForTraining }) {
     <div>
       {notice && <div className={`notice ${notice.type}`}>{notice.text}</div>}
 
-      <div className="page-header">
-        <p className="page-lead" style={{ margin: 0 }}>
-          Include any text dataset you have — a file, a folder, or pasted examples. Then attach it when you train a local model.
-        </p>
+      <div className="soft-tabs" style={{ justifyContent: 'space-between' }}>
+        <div style={{ display: 'flex', gap: 8 }}>
+          {[
+            ['yours', `Your datasets (${datasets.length})`],
+            ['include', 'Add a dataset'],
+          ].map(([id, label]) => (
+            <button key={id} className={`btn ${tab === id ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setTab(id)}>
+              {label}
+            </button>
+          ))}
+        </div>
         <button className="btn btn-secondary" onClick={loadList}><RefreshCw size={14} /> Refresh</button>
-      </div>
-
-      <div className="soft-tabs">
-        {[
-          ['yours', 'Your datasets'],
-          ['include', 'Include a dataset'],
-        ].map(([id, label]) => (
-          <button key={id} className={`btn ${tab === id ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setTab(id)}>
-            {label}
-          </button>
-        ))}
       </div>
 
       {tab === 'yours' && (
@@ -201,9 +200,6 @@ export default function DatasetsApp({ onUseForTraining }) {
                 {d.sample_count} samples
                 {d.used_by?.length ? ` · used by ${d.used_by.slice(-2).join(', ')}` : ''}
               </div>
-              {d.preview?.[0] && (
-                <p className="hint" style={{ marginBottom: 12 }}>{d.preview[0]}</p>
-              )}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                 <button className="btn btn-primary" onClick={() => onUseForTraining?.(d.id)}>
                   Train with this
@@ -227,7 +223,7 @@ export default function DatasetsApp({ onUseForTraining }) {
               )}
             </div>
           ))}
-          {datasets.length === 0 && (
+          {ready && datasets.length === 0 && (
             <div className="card-panel empty-state" style={{ gridColumn: '1 / -1' }}>
               <p>No datasets yet. Open Include a dataset.</p>
             </div>

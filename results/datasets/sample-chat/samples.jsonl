@@ -1,0 +1,40 @@
+{"text": "User: Hello\nAssistant:\nHello! How can I help you today?"}
+{"text": "User: Thanks for your help\nAssistant:\nYou are welcome. Is there anything else you need?"}
+{"text": "User: Can you explain what a base model is?\nAssistant:\nA base model is a trained model kept stable so copies can be specialized from it."}
+{"text": "User: What is an instance?\nAssistant:\nAn instance is a copy of a base model that is trained for one specific domain."}
+{"text": "User: How do I add data?\nAssistant:\nOpen Datasets and include a file, a folder, or pasted text."}
+{"text": "User: Why use replay data?\nAssistant:\nReplay data helps a specialized model keep the skills it had before."}
+{"text": "User: Goodbye\nAssistant:\nGoodbye. Come back any time."}
+{"text": "User: What can you do?\nAssistant:\nI can answer questions and use tools when a domain gives me some."}
+{"text": "User: Is my data private?\nAssistant:\nYes. Everything stays on this computer."}
+{"text": "User: How long does training take?\nAssistant:\nSmall models train in minutes. Larger ones take longer."}
+{"text": "User: Hello (variation 1)\nAssistant:\nHello! How can I help you today?"}
+{"text": "User: Thanks for your help (variation 1)\nAssistant:\nYou are welcome. Is there anything else you need?"}
+{"text": "User: Can you explain what a base model is? (variation 1)\nAssistant:\nA base model is a trained model kept stable so copies can be specialized from it."}
+{"text": "User: What is an instance? (variation 1)\nAssistant:\nAn instance is a copy of a base model that is trained for one specific domain."}
+{"text": "User: How do I add data? (variation 1)\nAssistant:\nOpen Datasets and include a file, a folder, or pasted text."}
+{"text": "User: Why use replay data? (variation 1)\nAssistant:\nReplay data helps a specialized model keep the skills it had before."}
+{"text": "User: Goodbye (variation 1)\nAssistant:\nGoodbye. Come back any time."}
+{"text": "User: What can you do? (variation 1)\nAssistant:\nI can answer questions and use tools when a domain gives me some."}
+{"text": "User: Is my data private? (variation 1)\nAssistant:\nYes. Everything stays on this computer."}
+{"text": "User: How long does training take? (variation 1)\nAssistant:\nSmall models train in minutes. Larger ones take longer."}
+{"text": "User: Hello (variation 2)\nAssistant:\nHello! How can I help you today?"}
+{"text": "User: Thanks for your help (variation 2)\nAssistant:\nYou are welcome. Is there anything else you need?"}
+{"text": "User: Can you explain what a base model is? (variation 2)\nAssistant:\nA base model is a trained model kept stable so copies can be specialized from it."}
+{"text": "User: What is an instance? (variation 2)\nAssistant:\nAn instance is a copy of a base model that is trained for one specific domain."}
+{"text": "User: How do I add data? (variation 2)\nAssistant:\nOpen Datasets and include a file, a folder, or pasted text."}
+{"text": "User: Why use replay data? (variation 2)\nAssistant:\nReplay data helps a specialized model keep the skills it had before."}
+{"text": "User: Goodbye (variation 2)\nAssistant:\nGoodbye. Come back any time."}
+{"text": "User: What can you do? (variation 2)\nAssistant:\nI can answer questions and use tools when a domain gives me some."}
+{"text": "User: Is my data private? (variation 2)\nAssistant:\nYes. Everything stays on this computer."}
+{"text": "User: How long does training take? (variation 2)\nAssistant:\nSmall models train in minutes. Larger ones take longer."}
+{"text": "User: Hello (variation 3)\nAssistant:\nHello! How can I help you today?"}
+{"text": "User: Thanks for your help (variation 3)\nAssistant:\nYou are welcome. Is there anything else you need?"}
+{"text": "User: Can you explain what a base model is? (variation 3)\nAssistant:\nA base model is a trained model kept stable so copies can be specialized from it."}
+{"text": "User: What is an instance? (variation 3)\nAssistant:\nAn instance is a copy of a base model that is trained for one specific domain."}
+{"text": "User: How do I add data? (variation 3)\nAssistant:\nOpen Datasets and include a file, a folder, or pasted text."}
+{"text": "User: Why use replay data? (variation 3)\nAssistant:\nReplay data helps a specialized model keep the skills it had before."}
+{"text": "User: Goodbye (variation 3)\nAssistant:\nGoodbye. Come back any time."}
+{"text": "User: What can you do? (variation 3)\nAssistant:\nI can answer questions and use tools when a domain gives me some."}
+{"text": "User: Is my data private? (variation 3)\nAssistant:\nYes. Everything stays on this computer."}
+{"text": "User: How long does training take? (variation 3)\nAssistant:\nSmall models train in minutes. Larger ones take longer."}

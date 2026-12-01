@@ -63,6 +63,7 @@ Everything important is under `results/`. Back this folder up if you care about 
 | `results/datasets/` | Yes — included training data |
 | `results/hub_registry.json` | Yes — catalog |
 | `results/hub_datasets.json` | Yes — dataset index |
+| `results/domains/` | Yes — domain specs and run history |
 | `results/api_keys.json` | Yes — treat as secrets |
 | `results/training_jobs.json` | Optional history |
 | `results/hub_activity.json` | Optional log |

@@ -3,12 +3,23 @@
 from __future__ import annotations
 
 import json
+import os
+import threading
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from src.hub.activity import log_event
 from src.hub.paths import CHECKPOINTS_DIR, REGISTRY_PATH, ensure_hub_dirs
+
+
+# Fields the checkpoint scan must not overwrite: lineage and lock state live only in the registry.
+PRESERVED_KEYS = ("locked", "lock", "instance")
+
+# Every read-modify-write of the registry file happens under this lock. Requests run on
+# several threads and a background job also writes, so without it one writer can overwrite
+# another's change (or read a half-written file and start over from an empty catalog).
+_STORE_LOCK = threading.RLock()
 
 
 def _empty_store() -> Dict[str, Any]:
@@ -31,7 +42,9 @@ def _load_store() -> Dict[str, Any]:
 def _save_store(store: Dict[str, Any]) -> None:
     ensure_hub_dirs()
     store["updated_at"] = time.time()
-    REGISTRY_PATH.write_text(json.dumps(store, indent=2), encoding="utf-8")
+    tmp = REGISTRY_PATH.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(store, indent=2), encoding="utf-8")
+    os.replace(tmp, REGISTRY_PATH)  # readers never see a partial file
 
 
 def _checkpoint_files(folder: Path) -> Dict[str, Any]:
@@ -98,6 +111,11 @@ def _scan_local_checkpoints() -> Dict[str, Dict[str, Any]]:
 
 def sync_registry() -> Dict[str, Dict[str, Any]]:
     """Merge disk checkpoints with persisted remote/provider entries."""
+    with _STORE_LOCK:
+        return _sync_locked()
+
+
+def _sync_locked() -> Dict[str, Dict[str, Any]]:
     store = _load_store()
     locals_found = _scan_local_checkpoints()
     merged = dict(store.get("models") or {})
@@ -112,6 +130,11 @@ def sync_registry() -> Dict[str, Dict[str, Any]]:
         rec["notes"] = prev.get("notes", "")
         rec["tags"] = prev.get("tags") or rec["tags"]
         rec["created_at"] = prev.get("created_at") or time.time()
+        # A trained model is a base ("class") unless it was made as an instance.
+        rec["role"] = prev.get("role") or "base"
+        for key in PRESERVED_KEYS:
+            if key in prev:
+                rec[key] = prev[key]
         merged[mid] = rec
 
     store["models"] = merged
@@ -129,37 +152,53 @@ def get_model(model_id: str) -> Optional[Dict[str, Any]]:
 
 
 def upsert_model(record: Dict[str, Any]) -> Dict[str, Any]:
-    store = _load_store()
-    mid = record["id"]
-    current = store["models"].get(mid, {})
-    current.update(record)
-    current.setdefault("created_at", time.time())
-    current["updated_at"] = time.time()
-    store["models"][mid] = current
-    _save_store(store)
+    with _STORE_LOCK:
+        store = _load_store()
+        mid = record["id"]
+        current = store["models"].get(mid, {})
+        current.update(record)
+        current.setdefault("created_at", time.time())
+        current["updated_at"] = time.time()
+        store["models"][mid] = current
+        _save_store(store)
     log_event("registry", f"Registered model '{mid}' ({current.get('provider')})", meta={"id": mid})
     return current
 
 
 def update_model(model_id: str, patch: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    store = _load_store()
-    if model_id not in store["models"]:
-        return None
-    allowed = {"name", "notes", "tags", "status"}
-    for key, value in patch.items():
-        if key in allowed:
-            store["models"][model_id][key] = value
-    store["models"][model_id]["updated_at"] = time.time()
-    _save_store(store)
-    return store["models"][model_id]
+    with _STORE_LOCK:
+        store = _load_store()
+        if model_id not in store["models"]:
+            return None
+        allowed = {"name", "notes", "tags", "status"}
+        for key, value in patch.items():
+            if key in allowed:
+                store["models"][model_id][key] = value
+        store["models"][model_id]["updated_at"] = time.time()
+        _save_store(store)
+        return store["models"][model_id]
+
+
+def patch_record(model_id: str, patch: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """Internal update for hub features (role, lock, instance lineage). Not exposed to clients as-is."""
+    with _STORE_LOCK:
+        sync_registry()
+        store = _load_store()
+        if model_id not in store["models"]:
+            return None
+        store["models"][model_id].update(patch)
+        store["models"][model_id]["updated_at"] = time.time()
+        _save_store(store)
+        return store["models"][model_id]
 
 
 def remove_model(model_id: str, delete_files: bool = False) -> bool:
-    store = _load_store()
-    rec = store["models"].pop(model_id, None)
-    if rec is None:
-        return False
-    _save_store(store)
+    with _STORE_LOCK:
+        store = _load_store()
+        rec = store["models"].pop(model_id, None)
+        if rec is None:
+            return False
+        _save_store(store)
     if delete_files and rec.get("provider") == "local":
         folder = CHECKPOINTS_DIR / model_id
         if folder.exists():

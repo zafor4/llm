@@ -1,830 +1,5 @@
 [
   {
-    "id": "997ca6cd0ac8",
-    "ts": 1792845389.791169,
-    "kind": "registry",
-    "level": "info",
-    "source": "hub",
-    "message": "Registered model 'demo-ollama' (ollama)",
-    "meta": {
-      "id": "demo-ollama"
-    }
-  },
-  {
-    "id": "893ab7801cfa",
-    "ts": 1792845389.79417,
-    "kind": "registry",
-    "level": "info",
-    "source": "hub",
-    "message": "Removed model 'demo-ollama'",
-    "meta": {
-      "id": "demo-ollama",
-      "deleted_files": false
-    }
-  },
-  {
-    "id": "efdfa2155f3c",
-    "ts": 1792845431.041302,
-    "kind": "registry",
-    "level": "info",
-    "source": "hub",
-    "message": "Registered model 'demo-ollama' (ollama)",
-    "meta": {
-      "id": "demo-ollama"
-    }
-  },
-  {
-    "id": "f815913093af",
-    "ts": 1792845431.04378,
-    "kind": "registry",
-    "level": "info",
-    "source": "hub",
-    "message": "Removed model 'demo-ollama'",
-    "meta": {
-      "id": "demo-ollama",
-      "deleted_files": false
-    }
-  },
-  {
-    "id": "647773b292ec",
-    "ts": 1792845645.0303462,
-    "kind": "runtime",
-    "level": "info",
-    "source": "hub",
-    "message": "Activated 'GPT-Mini-256'",
-    "meta": {
-      "id": "GPT-Mini-256"
-    }
-  },
-  {
-    "id": "33d63e1db87f",
-    "ts": 1792845645.0313504,
-    "kind": "runtime",
-    "level": "info",
-    "source": "hub",
-    "message": "Loaded 'GPT-Mini-256' (local)",
-    "meta": {
-      "id": "GPT-Mini-256",
-      "provider": "local"
-    }
-  },
-  {
-    "id": "275c136fbcde",
-    "ts": 1792845645.0323503,
-    "kind": "hub",
-    "level": "info",
-    "source": "hub",
-    "message": "Control plane online. Active model: GPT-Mini-256",
-    "meta": {}
-  },
-  {
-    "id": "e5750276d903",
-    "ts": 1792845781.783955,
-    "kind": "chat",
-    "level": "info",
-    "source": "hub",
-    "message": "Completion via GPT-Mini-256",
-    "meta": {
-      "latency": 0.852
-    }
-  },
-  {
-    "id": "e736179201fc",
-    "ts": 1792857552.4295492,
-    "kind": "registry",
-    "level": "info",
-    "source": "hub",
-    "message": "Registered model 'Qwen2.5-0.5B-Instruct' (huggingface)",
-    "meta": {
-      "id": "Qwen2.5-0.5B-Instruct"
-    }
-  },
-  {
-    "id": "c56ba0ff9106",
-    "ts": 1792858088.7633834,
-    "kind": "chat",
-    "level": "info",
-    "source": "hub",
-    "message": "Completion via GPT-Mini-256",
-    "meta": {
-      "latency": 0.497
-    }
-  },
-  {
-    "id": "672ce1f10c35",
-    "ts": 1792858237.16527,
-    "kind": "runtime",
-    "level": "info",
-    "source": "hub",
-    "message": "Activated 'GPT-Mini-256'",
-    "meta": {
-      "id": "GPT-Mini-256"
-    }
-  },
-  {
-    "id": "354610b5f45d",
-    "ts": 1792858237.1667747,
-    "kind": "runtime",
-    "level": "info",
-    "source": "hub",
-    "message": "Loaded 'GPT-Mini-256' (local)",
-    "meta": {
-      "id": "GPT-Mini-256",
-      "provider": "local"
-    }
-  },
-  {
-    "id": "59d961a8967f",
-    "ts": 1792858237.1677814,
-    "kind": "hub",
-    "level": "info",
-    "source": "hub",
-    "message": "Control plane online. Active model: GPT-Mini-256",
-    "meta": {}
-  },
-  {
-    "id": "d314ac96b321",
-    "ts": 1792858658.5089593,
-    "kind": "training",
-    "level": "info",
-    "source": "hub",
-    "message": "Started scratch job for 'My-First-Model'",
-    "meta": {
-      "job_id": "job-1792858658"
-    }
-  },
-  {
-    "id": "1bb099fb7311",
-    "ts": 1792858662.8241043,
-    "kind": "training",
-    "level": "info",
-    "source": "hub",
-    "message": "Job COMPLETED for 'My-First-Model'",
-    "meta": {
-      "job_id": "job-1792858658"
-    }
-  },
-  {
-    "id": "d9ce6d5cc013",
-    "ts": 1792858671.7977545,
-    "kind": "runtime",
-    "level": "info",
-    "source": "hub",
-    "message": "Activated 'My-First-Model'",
-    "meta": {
-      "id": "My-First-Model"
-    }
-  },
-  {
-    "id": "7c88ea542fe3",
-    "ts": 1792858671.7998533,
-    "kind": "runtime",
-    "level": "info",
-    "source": "hub",
-    "message": "Loaded 'My-First-Model' (local)",
-    "meta": {
-      "id": "My-First-Model",
-      "provider": "local"
-    }
-  },
-  {
-    "id": "7dd984c4ebd4",
-    "ts": 1792858680.057486,
-    "kind": "chat",
-    "level": "info",
-    "source": "hub",
-    "message": "Completion via My-First-Model",
-    "meta": {
-      "latency": 0.738
-    }
-  },
-  {
-    "id": "bf09f3891b2e",
-    "ts": 1792858693.3554125,
-    "kind": "agent",
-    "level": "info",
-    "source": "hub",
-    "message": "Agent run TASK_01 via oracle: PASSED",
-    "meta": {
-      "steps": 5,
-      "planner": "oracle"
-    }
-  },
-  {
-    "id": "93a6bbe45024",
-    "ts": 1792858983.1916294,
-    "kind": "registry",
-    "level": "info",
-    "source": "hub",
-    "message": "Registered model 'demo-ollama' (ollama)",
-    "meta": {
-      "id": "demo-ollama"
-    }
-  },
-  {
-    "id": "504c3036a330",
-    "ts": 1792858983.1942284,
-    "kind": "registry",
-    "level": "info",
-    "source": "hub",
-    "message": "Removed model 'demo-ollama'",
-    "meta": {
-      "id": "demo-ollama",
-      "deleted_files": false
-    }
-  },
-  {
-    "id": "f05550e14e5f",
-    "ts": 1792858987.8941855,
-    "kind": "runtime",
-    "level": "info",
-    "source": "hub",
-    "message": "Activated 'GPT-Mini-256'",
-    "meta": {
-      "id": "GPT-Mini-256"
-    }
-  },
-  {
-    "id": "32be246e24a5",
-    "ts": 1792858987.8951924,
-    "kind": "runtime",
-    "level": "info",
-    "source": "hub",
-    "message": "Loaded 'GPT-Mini-256' (local)",
-    "meta": {
-      "id": "GPT-Mini-256",
-      "provider": "local"
-    }
-  },
-  {
-    "id": "2e452d6eb091",
-    "ts": 1792858987.8972526,
-    "kind": "hub",
-    "level": "info",
-    "source": "hub",
-    "message": "Control plane online. Active model: GPT-Mini-256",
-    "meta": {}
-  },
-  {
-    "id": "1c2e49838eeb",
-    "ts": 1792859263.5057054,
-    "kind": "runtime",
-    "level": "info",
-    "source": "hub",
-    "message": "Activated 'GPT-Mini-256'",
-    "meta": {
-      "id": "GPT-Mini-256"
-    }
-  },
-  {
-    "id": "b917ee92ca2b",
-    "ts": 1792859263.5067062,
-    "kind": "runtime",
-    "level": "info",
-    "source": "hub",
-    "message": "Loaded 'GPT-Mini-256' (local)",
-    "meta": {
-      "id": "GPT-Mini-256",
-      "provider": "local"
-    }
-  },
-  {
-    "id": "403beefaeb71",
-    "ts": 1792859263.5077066,
-    "kind": "hub",
-    "level": "info",
-    "source": "hub",
-    "message": "Control plane online. Active model: GPT-Mini-256",
-    "meta": {}
-  },
-  {
-    "id": "9c7cc43cb016",
-    "ts": 1792859807.451215,
-    "kind": "dataset",
-    "level": "info",
-    "source": "hub",
-    "message": "Included dataset 'support-chats' (2 samples)",
-    "meta": {
-      "id": "support-chats"
-    }
-  },
-  {
-    "id": "bf3116549e7e",
-    "ts": 1792859807.458913,
-    "kind": "dataset",
-    "level": "info",
-    "source": "hub",
-    "message": "Included dataset 'builtin-code-algorithms' (600 samples)",
-    "meta": {
-      "id": "builtin-code-algorithms"
-    }
-  },
-  {
-    "id": "700f417b3476",
-    "ts": 1792859807.466599,
-    "kind": "dataset",
-    "level": "info",
-    "source": "hub",
-    "message": "Removed dataset 'support-chats'",
-    "meta": {
-      "id": "support-chats"
-    }
-  },
-  {
-    "id": "5bc0164cfa2b",
-    "ts": 1792859807.476104,
-    "kind": "dataset",
-    "level": "info",
-    "source": "hub",
-    "message": "Included dataset 'mixed-folder' from path",
-    "meta": {
-      "id": "mixed-folder",
-      "origin": "C:\\Users\\CSE-TECH-04\\AppData\\Local\\Temp\\pytest-of-CSE-TECH-04\\pytest-13\\test_include_from_path_folder0\\incoming"
-    }
-  },
-  {
-    "id": "3012a2454695",
-    "ts": 1792859807.4832182,
-    "kind": "dataset",
-    "level": "info",
-    "source": "hub",
-    "message": "Included dataset 'builtin-code-algorithms' (600 samples)",
-    "meta": {
-      "id": "builtin-code-algorithms"
-    }
-  },
-  {
-    "id": "a2aad4238e55",
-    "ts": 1792859807.4912407,
-    "kind": "registry",
-    "level": "info",
-    "source": "hub",
-    "message": "Registered model 'demo-ollama' (ollama)",
-    "meta": {
-      "id": "demo-ollama"
-    }
-  },
-  {
-    "id": "02e22e3c834e",
-    "ts": 1792859807.494752,
-    "kind": "registry",
-    "level": "info",
-    "source": "hub",
-    "message": "Removed model 'demo-ollama'",
-    "meta": {
-      "id": "demo-ollama",
-      "deleted_files": false
-    }
-  },
-  {
-    "id": "e0babbdd5fac",
-    "ts": 1792859816.5087645,
-    "kind": "dataset",
-    "level": "info",
-    "source": "hub",
-    "message": "Included dataset 'support-chats' (2 samples)",
-    "meta": {
-      "id": "support-chats"
-    }
-  },
-  {
-    "id": "da6b59b82835",
-    "ts": 1792859816.5157914,
-    "kind": "dataset",
-    "level": "info",
-    "source": "hub",
-    "message": "Included dataset 'builtin-code-algorithms' (600 samples)",
-    "meta": {
-      "id": "builtin-code-algorithms"
-    }
-  },
-  {
-    "id": "e194c08c1ecd",
-    "ts": 1792859816.5223057,
-    "kind": "dataset",
-    "level": "info",
-    "source": "hub",
-    "message": "Removed dataset 'support-chats'",
-    "meta": {
-      "id": "support-chats"
-    }
-  },
-  {
-    "id": "865686fdc7fd",
-    "ts": 1792859816.5311642,
-    "kind": "dataset",
-    "level": "info",
-    "source": "hub",
-    "message": "Included dataset 'mixed-folder' from path",
-    "meta": {
-      "id": "mixed-folder",
-      "origin": "C:\\Users\\CSE-TECH-04\\AppData\\Local\\Temp\\pytest-of-CSE-TECH-04\\pytest-14\\test_include_from_path_folder0\\incoming"
-    }
-  },
-  {
-    "id": "d1d326bd4ae1",
-    "ts": 1792859816.538063,
-    "kind": "dataset",
-    "level": "info",
-    "source": "hub",
-    "message": "Included dataset 'builtin-code-algorithms' (600 samples)",
-    "meta": {
-      "id": "builtin-code-algorithms"
-    }
-  },
-  {
-    "id": "33ca6ba4cc52",
-    "ts": 1792859816.5455852,
-    "kind": "registry",
-    "level": "info",
-    "source": "hub",
-    "message": "Registered model 'demo-ollama' (ollama)",
-    "meta": {
-      "id": "demo-ollama"
-    }
-  },
-  {
-    "id": "ecde700b9edf",
-    "ts": 1792859816.5485854,
-    "kind": "registry",
-    "level": "info",
-    "source": "hub",
-    "message": "Removed model 'demo-ollama'",
-    "meta": {
-      "id": "demo-ollama",
-      "deleted_files": false
-    }
-  },
-  {
-    "id": "9cacf91b9190",
-    "ts": 1792905298.989059,
-    "kind": "dataset",
-    "level": "info",
-    "source": "hub",
-    "message": "Included dataset 'builtin-code-algorithms' (600 samples)",
-    "meta": {
-      "id": "builtin-code-algorithms"
-    }
-  },
-  {
-    "id": "6f971b200f5f",
-    "ts": 1792905299.5718546,
-    "kind": "runtime",
-    "level": "info",
-    "source": "hub",
-    "message": "Activated 'GPT-Mini-256'",
-    "meta": {
-      "id": "GPT-Mini-256"
-    }
-  },
-  {
-    "id": "92eeb8e4050c",
-    "ts": 1792905299.5734189,
-    "kind": "runtime",
-    "level": "info",
-    "source": "hub",
-    "message": "Loaded 'GPT-Mini-256' (local)",
-    "meta": {
-      "id": "GPT-Mini-256",
-      "provider": "local"
-    }
-  },
-  {
-    "id": "73cbec1de869",
-    "ts": 1792905299.5749927,
-    "kind": "hub",
-    "level": "info",
-    "source": "hub",
-    "message": "Control plane online. Active model: GPT-Mini-256",
-    "meta": {}
-  },
-  {
-    "id": "c04556b85208",
-    "ts": 1792906279.9841354,
-    "kind": "runtime",
-    "level": "info",
-    "source": "hub",
-    "message": "Activated 'GPT-Mini-256'",
-    "meta": {
-      "id": "GPT-Mini-256"
-    }
-  },
-  {
-    "id": "b9097faf122a",
-    "ts": 1792906279.9851413,
-    "kind": "runtime",
-    "level": "info",
-    "source": "hub",
-    "message": "Loaded 'GPT-Mini-256' (local)",
-    "meta": {
-      "id": "GPT-Mini-256",
-      "provider": "local"
-    }
-  },
-  {
-    "id": "e475ad8ac4d9",
-    "ts": 1792906279.9867058,
-    "kind": "hub",
-    "level": "info",
-    "source": "hub",
-    "message": "Control plane online. Active model: GPT-Mini-256",
-    "meta": {}
-  },
-  {
-    "id": "f7e5b93871fc",
-    "ts": 1792906283.426215,
-    "kind": "runtime",
-    "level": "info",
-    "source": "hub",
-    "message": "Activated 'GPT-Mini-256'",
-    "meta": {
-      "id": "GPT-Mini-256"
-    }
-  },
-  {
-    "id": "51a2a5124bc4",
-    "ts": 1792906283.4272192,
-    "kind": "runtime",
-    "level": "info",
-    "source": "hub",
-    "message": "Loaded 'GPT-Mini-256' (local)",
-    "meta": {
-      "id": "GPT-Mini-256",
-      "provider": "local"
-    }
-  },
-  {
-    "id": "8319f7cbad91",
-    "ts": 1792906283.4297252,
-    "kind": "hub",
-    "level": "info",
-    "source": "hub",
-    "message": "Control plane online. Active model: GPT-Mini-256",
-    "meta": {}
-  },
-  {
-    "id": "fc7666656dfd",
-    "ts": 1792907361.9519322,
-    "kind": "runtime",
-    "level": "info",
-    "source": "hub",
-    "message": "Activated 'GPT-Mini-256'",
-    "meta": {
-      "id": "GPT-Mini-256"
-    }
-  },
-  {
-    "id": "919d38d67c6d",
-    "ts": 1792907361.9535058,
-    "kind": "runtime",
-    "level": "info",
-    "source": "hub",
-    "message": "Loaded 'GPT-Mini-256' (local)",
-    "meta": {
-      "id": "GPT-Mini-256",
-      "provider": "local"
-    }
-  },
-  {
-    "id": "963718f1adb1",
-    "ts": 1792907361.9550717,
-    "kind": "hub",
-    "level": "info",
-    "source": "hub",
-    "message": "Control plane online. Active model: GPT-Mini-256",
-    "meta": {}
-  },
-  {
-    "id": "8a4b61ff9f7e",
-    "ts": 1792907365.3883212,
-    "kind": "runtime",
-    "level": "info",
-    "source": "hub",
-    "message": "Activated 'GPT-Mini-256'",
-    "meta": {
-      "id": "GPT-Mini-256"
-    }
-  },
-  {
-    "id": "7abf9b8748c6",
-    "ts": 1792907365.3899014,
-    "kind": "runtime",
-    "level": "info",
-    "source": "hub",
-    "message": "Loaded 'GPT-Mini-256' (local)",
-    "meta": {
-      "id": "GPT-Mini-256",
-      "provider": "local"
-    }
-  },
-  {
-    "id": "184248ac9241",
-    "ts": 1792907365.3915055,
-    "kind": "hub",
-    "level": "info",
-    "source": "hub",
-    "message": "Control plane online. Active model: GPT-Mini-256",
-    "meta": {}
-  },
-  {
-    "id": "e7270dd4ea5b",
-    "ts": 1792907665.581547,
-    "kind": "runtime",
-    "level": "info",
-    "source": "hub",
-    "message": "Activated 'GPT-Mini-256'",
-    "meta": {
-      "id": "GPT-Mini-256"
-    }
-  },
-  {
-    "id": "aa2eacaab5e2",
-    "ts": 1792907665.5835497,
-    "kind": "runtime",
-    "level": "info",
-    "source": "hub",
-    "message": "Loaded 'GPT-Mini-256' (local)",
-    "meta": {
-      "id": "GPT-Mini-256",
-      "provider": "local"
-    }
-  },
-  {
-    "id": "4dd4ac4a98a0",
-    "ts": 1792907665.585057,
-    "kind": "hub",
-    "level": "info",
-    "source": "hub",
-    "message": "Control plane online. Active model: GPT-Mini-256",
-    "meta": {}
-  },
-  {
-    "id": "ad2f645ec3fc",
-    "ts": 1792907668.8411074,
-    "kind": "runtime",
-    "level": "info",
-    "source": "hub",
-    "message": "Activated 'GPT-Mini-256'",
-    "meta": {
-      "id": "GPT-Mini-256"
-    }
-  },
-  {
-    "id": "d7df2ce42368",
-    "ts": 1792907668.8431087,
-    "kind": "runtime",
-    "level": "info",
-    "source": "hub",
-    "message": "Loaded 'GPT-Mini-256' (local)",
-    "meta": {
-      "id": "GPT-Mini-256",
-      "provider": "local"
-    }
-  },
-  {
-    "id": "738cdd2d4800",
-    "ts": 1792907668.8441076,
-    "kind": "hub",
-    "level": "info",
-    "source": "hub",
-    "message": "Control plane online. Active model: GPT-Mini-256",
-    "meta": {}
-  },
-  {
-    "id": "18f7e088f59f",
-    "ts": 1792907969.3178687,
-    "kind": "runtime",
-    "level": "info",
-    "source": "hub",
-    "message": "Activated 'GPT-Mini-256'",
-    "meta": {
-      "id": "GPT-Mini-256"
-    }
-  },
-  {
-    "id": "141ed81dd019",
-    "ts": 1792907969.3193705,
-    "kind": "runtime",
-    "level": "info",
-    "source": "hub",
-    "message": "Loaded 'GPT-Mini-256' (local)",
-    "meta": {
-      "id": "GPT-Mini-256",
-      "provider": "local"
-    }
-  },
-  {
-    "id": "bf072d0d4a71",
-    "ts": 1792907969.3213732,
-    "kind": "hub",
-    "level": "info",
-    "source": "hub",
-    "message": "Control plane online. Active model: GPT-Mini-256",
-    "meta": {}
-  },
-  {
-    "id": "8f881e0f0d7f",
-    "ts": 1792908069.8262088,
-    "kind": "dataset",
-    "level": "info",
-    "source": "hub",
-    "message": "Included dataset 'support-chats' (2 samples)",
-    "meta": {
-      "id": "support-chats"
-    }
-  },
-  {
-    "id": "4c6d57bbb0ba",
-    "ts": 1792908069.8340907,
-    "kind": "dataset",
-    "level": "info",
-    "source": "hub",
-    "message": "Included dataset 'builtin-code-algorithms' (600 samples)",
-    "meta": {
-      "id": "builtin-code-algorithms"
-    }
-  },
-  {
-    "id": "8d7b31b64130",
-    "ts": 1792908069.841131,
-    "kind": "dataset",
-    "level": "info",
-    "source": "hub",
-    "message": "Removed dataset 'support-chats'",
-    "meta": {
-      "id": "support-chats"
-    }
-  },
-  {
-    "id": "a0fc3649c4ee",
-    "ts": 1792908069.85081,
-    "kind": "dataset",
-    "level": "info",
-    "source": "hub",
-    "message": "Included dataset 'mixed-folder' from path",
-    "meta": {
-      "id": "mixed-folder",
-      "origin": "C:\\Users\\CSE-TECH-04\\AppData\\Local\\Temp\\pytest-of-CSE-TECH-04\\pytest-15\\test_include_from_path_folder0\\incoming"
-    }
-  },
-  {
-    "id": "b258fb45b45d",
-    "ts": 1792908069.8580165,
-    "kind": "dataset",
-    "level": "info",
-    "source": "hub",
-    "message": "Included dataset 'builtin-code-algorithms' (600 samples)",
-    "meta": {
-      "id": "builtin-code-algorithms"
-    }
-  },
-  {
-    "id": "7ad49632bb91",
-    "ts": 1792908069.8658786,
-    "kind": "registry",
-    "level": "info",
-    "source": "hub",
-    "message": "Registered model 'demo-ollama' (ollama)",
-    "meta": {
-      "id": "demo-ollama"
-    }
-  },
-  {
-    "id": "480635e99199",
-    "ts": 1792908069.8695188,
-    "kind": "registry",
-    "level": "info",
-    "source": "hub",
-    "message": "Removed model 'demo-ollama'",
-    "meta": {
-      "id": "demo-ollama",
-      "deleted_files": false
-    }
-  },
-  {
-    "id": "cdee99782daa",
-    "ts": 1792908569.9141624,
-    "kind": "runtime",
-    "level": "info",
-    "source": "hub",
-    "message": "Activated 'GPT-Mini-256'",
-    "meta": {
-      "id": "GPT-Mini-256"
-    }
-  },
-  {
-    "id": "a65666d79434",
-    "ts": 1792908569.9151976,
-    "kind": "runtime",
-    "level": "info",
-    "source": "hub",
-    "message": "Loaded 'GPT-Mini-256' (local)",
-    "meta": {
-      "id": "GPT-Mini-256",
-      "provider": "local"
-    }
-  },
-  {
     "id": "11ad7e6d4df4",
     "ts": 1792908569.917273,
     "kind": "hub",
@@ -975,5 +150,3123 @@
       "id": "demo-ollama",
       "deleted_files": false
     }
+  },
+  {
+    "id": "7674e4b40a2a",
+    "ts": 1796114482.5010147,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "f7badbae286e",
+    "ts": 1796114482.5052614,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "190f1b3e49a1",
+    "ts": 1796114482.5072625,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "799a315aabb3",
+    "ts": 1796126672.4337738,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "b2c622e569ce",
+    "ts": 1796126672.4375565,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "4fc53ce6930d",
+    "ts": 1796126672.440083,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "19c298b50928",
+    "ts": 1796134933.7581966,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "7c8d4b29ef79",
+    "ts": 1796134933.7617161,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "1c96a315b247",
+    "ts": 1796134933.7666059,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "7d00e7f9fe3c",
+    "ts": 1796134941.3012583,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "a5002953cd8f",
+    "ts": 1796134941.3046901,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "4531990a0e0d",
+    "ts": 1796134941.3078246,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "bc8b415e1a4c",
+    "ts": 1796134948.3749964,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "c254989a53b2",
+    "ts": 1796134948.3789086,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "f842611cd780",
+    "ts": 1796134948.3833668,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "72f516e77a8f",
+    "ts": 1796134976.4567385,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "e5ae7d2e605a",
+    "ts": 1796134976.4604332,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "69a5692af975",
+    "ts": 1796134976.465202,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "f1c4b6fbfe28",
+    "ts": 1796134995.722012,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "bdb27b898a0e",
+    "ts": 1796134995.727187,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "eff377902562",
+    "ts": 1796134995.7302372,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "ecb997541060",
+    "ts": 1796135008.0051308,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "00b1f1714000",
+    "ts": 1796135008.008294,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "bfc863935879",
+    "ts": 1796135008.0117967,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "a2e07a665952",
+    "ts": 1796135062.9461765,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "11497eb16a65",
+    "ts": 1796135062.950656,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "0f8614cc683f",
+    "ts": 1796135062.9547112,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "4de3c51796ad",
+    "ts": 1796135071.1858718,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "7965dc6f1985",
+    "ts": 1796135071.1901374,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "0ba84460cb56",
+    "ts": 1796135071.194525,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "a83aa14b36ff",
+    "ts": 1796135078.0294862,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "adf915b9f62f",
+    "ts": 1796135078.0319996,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "3ca05beae1db",
+    "ts": 1796135078.0355234,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "3efc3ec4a048",
+    "ts": 1796135090.9736426,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "4faaa508c620",
+    "ts": 1796135090.9779313,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "d049c9c76b16",
+    "ts": 1796135090.9816387,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "40f639ffedcf",
+    "ts": 1796135097.2827017,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "099e0ec3f621",
+    "ts": 1796135097.2863274,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "eb732da70b3c",
+    "ts": 1796135097.2898376,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "44ff25a80afa",
+    "ts": 1796135103.7233593,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "d2cfcf618f14",
+    "ts": 1796135103.7284162,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "e44b8d862276",
+    "ts": 1796135103.732028,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "a5396db70cad",
+    "ts": 1796135112.0716279,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "6dbb3a809208",
+    "ts": 1796135112.0751374,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "c1dde8f83142",
+    "ts": 1796135112.0791903,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "27662c2bb533",
+    "ts": 1796135121.3343577,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "a0d52e5d1e02",
+    "ts": 1796135121.3383858,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "93a9d066d6ae",
+    "ts": 1796135121.342384,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "d78e9c215bf2",
+    "ts": 1796135135.8087075,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "f4c66d8f3f05",
+    "ts": 1796135135.8157687,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "4906117d5aa1",
+    "ts": 1796135135.8203137,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "1b70ca9b4c22",
+    "ts": 1796135143.305179,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "990b67dae86b",
+    "ts": 1796135143.3092425,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "1bbb1c6821f5",
+    "ts": 1796135143.3142629,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "c14bdf2e6c16",
+    "ts": 1796135175.9881234,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "91bc774e60d2",
+    "ts": 1796135175.9934971,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "c0b17e9d8b21",
+    "ts": 1796135175.9990096,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "24c14dcec8eb",
+    "ts": 1796135176.224282,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'support-chats' (2 samples)",
+    "meta": {
+      "id": "support-chats"
+    }
+  },
+  {
+    "id": "065a6f75a76d",
+    "ts": 1796135176.2429345,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'builtin-code-algorithms' (600 samples)",
+    "meta": {
+      "id": "builtin-code-algorithms"
+    }
+  },
+  {
+    "id": "3aef0efd8ecf",
+    "ts": 1796135176.2588923,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Removed dataset 'support-chats'",
+    "meta": {
+      "id": "support-chats"
+    }
+  },
+  {
+    "id": "1a0f9a1f63ba",
+    "ts": 1796135176.2775235,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'mixed-folder' from path",
+    "meta": {
+      "id": "mixed-folder",
+      "origin": "C:\\Users\\CSE-TECH-04\\AppData\\Local\\Temp\\pytest-of-CSE-TECH-04\\pytest-0\\test_include_from_path_folder0\\incoming"
+    }
+  },
+  {
+    "id": "4c236f3bba7e",
+    "ts": 1796135176.2947567,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'builtin-code-algorithms' (600 samples)",
+    "meta": {
+      "id": "builtin-code-algorithms"
+    }
+  },
+  {
+    "id": "a1e6d21f8e13",
+    "ts": 1796135176.3464653,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Created domain 'support-desk-starter'",
+    "meta": {
+      "id": "support-desk-starter"
+    }
+  },
+  {
+    "id": "b8545ca750d1",
+    "ts": 1796135176.3610115,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Ran 'support-desk-starter' with reference: 4/4 passed",
+    "meta": {
+      "id": "support-desk-starter",
+      "run": "04366d4594"
+    }
+  },
+  {
+    "id": "e5bc1ff0240c",
+    "ts": 1796135176.3695588,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Deleted domain 'support-desk-starter'",
+    "meta": {
+      "id": "support-desk-starter"
+    }
+  },
+  {
+    "id": "0494e85b72ce",
+    "ts": 1796135176.3902636,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Created domain 'support-desk-starter'",
+    "meta": {
+      "id": "support-desk-starter"
+    }
+  },
+  {
+    "id": "5be92772d100",
+    "ts": 1796135176.4003568,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Ran 'support-desk-starter' with reference: 4/4 passed",
+    "meta": {
+      "id": "support-desk-starter",
+      "run": "d35494f000"
+    }
+  },
+  {
+    "id": "8375434bb7de",
+    "ts": 1796135176.413532,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'support-desk-starter-traces-d35494' (10 samples)",
+    "meta": {
+      "id": "support-desk-starter-traces-d35494"
+    }
+  },
+  {
+    "id": "d1c6772885a6",
+    "ts": 1796135176.5547557,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Created domain 'support-desk-starter'",
+    "meta": {
+      "id": "support-desk-starter"
+    }
+  },
+  {
+    "id": "d8e89290b161",
+    "ts": 1796135176.5643983,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Ran 'support-desk-starter' with reference: 1/1 passed",
+    "meta": {
+      "id": "support-desk-starter",
+      "run": "6d939564a0"
+    }
+  },
+  {
+    "id": "2fdf097fca80",
+    "ts": 1796135176.581504,
+    "kind": "registry",
+    "level": "info",
+    "source": "hub",
+    "message": "Registered model 'demo-ollama' (ollama)",
+    "meta": {
+      "id": "demo-ollama"
+    }
+  },
+  {
+    "id": "a8b6060b2658",
+    "ts": 1796135176.5892022,
+    "kind": "registry",
+    "level": "info",
+    "source": "hub",
+    "message": "Removed model 'demo-ollama'",
+    "meta": {
+      "id": "demo-ollama",
+      "deleted_files": false
+    }
+  },
+  {
+    "id": "e042ef95b0ee",
+    "ts": 1796135191.925889,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "c6770b116262",
+    "ts": 1796135191.9309325,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "851bef66f91a",
+    "ts": 1796135191.9354982,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "953b71b0e0d1",
+    "ts": 1796135199.7543488,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "32cdac00d5df",
+    "ts": 1796135199.7593634,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "cf0ee06f4022",
+    "ts": 1796135199.7642167,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "f9d6c64fd834",
+    "ts": 1796135207.4569046,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'support-chats' (2 samples)",
+    "meta": {
+      "id": "support-chats"
+    }
+  },
+  {
+    "id": "07b816fad771",
+    "ts": 1796135207.4745805,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'builtin-code-algorithms' (600 samples)",
+    "meta": {
+      "id": "builtin-code-algorithms"
+    }
+  },
+  {
+    "id": "4ac1f1c9b03f",
+    "ts": 1796135207.4913526,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Removed dataset 'support-chats'",
+    "meta": {
+      "id": "support-chats"
+    }
+  },
+  {
+    "id": "4c9b557a6014",
+    "ts": 1796135207.5191867,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'mixed-folder' from path",
+    "meta": {
+      "id": "mixed-folder",
+      "origin": "C:\\Users\\CSE-TECH-04\\AppData\\Local\\Temp\\pytest-of-CSE-TECH-04\\pytest-1\\test_include_from_path_folder0\\incoming"
+    }
+  },
+  {
+    "id": "4032140d560d",
+    "ts": 1796135207.5385303,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'builtin-code-algorithms' (600 samples)",
+    "meta": {
+      "id": "builtin-code-algorithms"
+    }
+  },
+  {
+    "id": "c1ce22f070f5",
+    "ts": 1796135207.589119,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Created domain 'support-desk-starter'",
+    "meta": {
+      "id": "support-desk-starter"
+    }
+  },
+  {
+    "id": "01d068003e97",
+    "ts": 1796135207.6027937,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Ran 'support-desk-starter' with reference: 4/4 passed",
+    "meta": {
+      "id": "support-desk-starter",
+      "run": "9337f47992"
+    }
+  },
+  {
+    "id": "737ee2b80136",
+    "ts": 1796135207.6122937,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Deleted domain 'support-desk-starter'",
+    "meta": {
+      "id": "support-desk-starter"
+    }
+  },
+  {
+    "id": "e659f45d370b",
+    "ts": 1796135207.632716,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Created domain 'support-desk-starter'",
+    "meta": {
+      "id": "support-desk-starter"
+    }
+  },
+  {
+    "id": "d83fa9c3d086",
+    "ts": 1796135207.6427972,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Ran 'support-desk-starter' with reference: 4/4 passed",
+    "meta": {
+      "id": "support-desk-starter",
+      "run": "9dbec9aa7d"
+    }
+  },
+  {
+    "id": "c207f50903ac",
+    "ts": 1796135207.6542695,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'support-desk-starter-traces-9dbec9' (10 samples)",
+    "meta": {
+      "id": "support-desk-starter-traces-9dbec9"
+    }
+  },
+  {
+    "id": "b0217cb84738",
+    "ts": 1796135207.6745925,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'builtin-code-algorithms' (600 samples)",
+    "meta": {
+      "id": "builtin-code-algorithms"
+    }
+  },
+  {
+    "id": "eb81a7aa5fbe",
+    "ts": 1796135207.686719,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Created domain 'support-desk-starter'",
+    "meta": {
+      "id": "support-desk-starter"
+    }
+  },
+  {
+    "id": "1bd2ed2290a0",
+    "ts": 1796135207.6954956,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Ran 'support-desk-starter' with reference: 1/1 passed",
+    "meta": {
+      "id": "support-desk-starter",
+      "run": "2c2b5b2d2e"
+    }
+  },
+  {
+    "id": "05f09a478685",
+    "ts": 1796135208.7814093,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Created domain 'support-desk-starter'",
+    "meta": {
+      "id": "support-desk-starter"
+    }
+  },
+  {
+    "id": "f1fa234ca937",
+    "ts": 1796135208.8376698,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Ran 'support-desk-starter' with reference: 4/4 passed",
+    "meta": {
+      "id": "support-desk-starter",
+      "run": "d6a3e2a4ac"
+    }
+  },
+  {
+    "id": "fc56ea45d7ff",
+    "ts": 1796135208.876742,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'support-desk-starter-traces-d6a3e2' (10 samples)",
+    "meta": {
+      "id": "support-desk-starter-traces-d6a3e2"
+    }
+  },
+  {
+    "id": "3ab0d0f50883",
+    "ts": 1796135208.8955188,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Deleted domain 'support-desk-starter'",
+    "meta": {
+      "id": "support-desk-starter"
+    }
+  },
+  {
+    "id": "0d540d7c4800",
+    "ts": 1796135208.9216738,
+    "kind": "registry",
+    "level": "info",
+    "source": "hub",
+    "message": "Registered model 'demo-ollama' (ollama)",
+    "meta": {
+      "id": "demo-ollama"
+    }
+  },
+  {
+    "id": "84a0f95af770",
+    "ts": 1796135208.9323208,
+    "kind": "registry",
+    "level": "info",
+    "source": "hub",
+    "message": "Removed model 'demo-ollama'",
+    "meta": {
+      "id": "demo-ollama",
+      "deleted_files": false
+    }
+  },
+  {
+    "id": "e38449e2446e",
+    "ts": 1796135209.8643866,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "de570cc17472",
+    "ts": 1796135209.868902,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "1faab1dcfa93",
+    "ts": 1796135209.8729203,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "ad266089cfe5",
+    "ts": 1796135717.7576916,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "8493c9db14dc",
+    "ts": 1796135717.761697,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "93298133cbcb",
+    "ts": 1796135717.7667983,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "cf20cc5d790d",
+    "ts": 1796135724.6584659,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "c78d88453661",
+    "ts": 1796135724.6650143,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "33ccde9febbc",
+    "ts": 1796135724.6705372,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "8d84c0e764b5",
+    "ts": 1796135732.2696695,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "b1fbf0e27158",
+    "ts": 1796135732.2743683,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "ac0664db565d",
+    "ts": 1796135732.2803922,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "893a554e655e",
+    "ts": 1796135740.786333,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "e5892cd64148",
+    "ts": 1796135740.7965803,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "004322226df2",
+    "ts": 1796135740.8021545,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "e2895abb6424",
+    "ts": 1796135747.647082,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "43a260370429",
+    "ts": 1796135747.6536171,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "fcaf4b58425e",
+    "ts": 1796135747.6588511,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "b90335f22e7b",
+    "ts": 1796135783.0289576,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "efa10bc66022",
+    "ts": 1796135783.0344722,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "ef291b0bad38",
+    "ts": 1796135783.0401483,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "f44574485c8c",
+    "ts": 1796135847.5332346,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "64ce9ca90663",
+    "ts": 1796135847.5382335,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "d5053de725f4",
+    "ts": 1796135847.5427444,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "cb70215428ca",
+    "ts": 1796135869.4096365,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "227175b30879",
+    "ts": 1796135869.4149542,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "92b851105961",
+    "ts": 1796135869.4195778,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "2f6026a8ddba",
+    "ts": 1796135880.1999693,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "9302d08de8a2",
+    "ts": 1796135880.2054894,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "048e0851d05d",
+    "ts": 1796135880.2115352,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "9b91df808871",
+    "ts": 1796135887.4992433,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "1501fe6aafcd",
+    "ts": 1796135887.5077894,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "5fd59abe0ebc",
+    "ts": 1796135887.5141718,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "d478f31c8013",
+    "ts": 1796135894.8333147,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "dc812c2b0731",
+    "ts": 1796135894.837902,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "d78f6836fd49",
+    "ts": 1796135894.844227,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "1ed5367374b2",
+    "ts": 1796135931.4071214,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "66794d1939bd",
+    "ts": 1796135931.413698,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "25671bd91273",
+    "ts": 1796135931.4205103,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "0e1fefaf6191",
+    "ts": 1796136515.6387331,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Created domain 'support-desk-starter'",
+    "meta": {
+      "id": "support-desk-starter"
+    }
+  },
+  {
+    "id": "b4071abba9ef",
+    "ts": 1796136539.7721715,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "8d310ac70ace",
+    "ts": 1796136539.7788298,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "2642d9b6be4d",
+    "ts": 1796136539.7845583,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "a2262927da26",
+    "ts": 1796136546.8715339,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "4907b595b82c",
+    "ts": 1796136546.8776686,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "d2131659838e",
+    "ts": 1796136546.8827045,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "9e5977336c19",
+    "ts": 1796136558.175421,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "115847e2de57",
+    "ts": 1796136558.1816728,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "cf0dbda97837",
+    "ts": 1796136558.1874018,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "334d037ba938",
+    "ts": 1796136615.6892674,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'sample-general' (86 samples)",
+    "meta": {
+      "id": "sample-general"
+    }
+  },
+  {
+    "id": "d36e357ed454",
+    "ts": 1796136615.7036192,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'sample-chat' (40 samples)",
+    "meta": {
+      "id": "sample-chat"
+    }
+  },
+  {
+    "id": "c05c11efff98",
+    "ts": 1796136615.7195864,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'sample-shop' (110 samples)",
+    "meta": {
+      "id": "sample-shop"
+    }
+  },
+  {
+    "id": "7018b5468618",
+    "ts": 1796136615.7300055,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Created domain 'support-desk-starter-2'",
+    "meta": {
+      "id": "support-desk-starter-2"
+    }
+  },
+  {
+    "id": "da4e9fe583e0",
+    "ts": 1796136615.7506125,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Ran 'support-desk-starter-2' with reference: 4/4 passed",
+    "meta": {
+      "id": "support-desk-starter-2",
+      "run": "a3be2e17d9"
+    }
+  },
+  {
+    "id": "403841957317",
+    "ts": 1796136615.7654076,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'sample-agent-traces' (10 samples)",
+    "meta": {
+      "id": "sample-agent-traces"
+    }
+  },
+  {
+    "id": "90346537fc6c",
+    "ts": 1796136615.7985299,
+    "kind": "training",
+    "level": "info",
+    "source": "hub",
+    "message": "Started scratch job for 'sample-base'",
+    "meta": {
+      "job_id": "job-sample-1796136615798"
+    }
+  },
+  {
+    "id": "52b1b7bb364a",
+    "ts": 1796136624.0667539,
+    "kind": "training",
+    "level": "info",
+    "source": "hub",
+    "message": "Job COMPLETED for 'sample-base'",
+    "meta": {
+      "job_id": "job-sample-1796136615798"
+    }
+  },
+  {
+    "id": "43bc7693b276",
+    "ts": 1796136624.1118448,
+    "kind": "instances",
+    "level": "info",
+    "source": "hub",
+    "message": "Locked base 'sample-base'",
+    "meta": {
+      "id": "sample-base"
+    }
+  },
+  {
+    "id": "cb65c0ea43a4",
+    "ts": 1796136624.167048,
+    "kind": "instances",
+    "level": "info",
+    "source": "hub",
+    "message": "Created instance 'sample-shop-assistant' from 'sample-base'",
+    "meta": {
+      "id": "sample-shop-assistant",
+      "base": "sample-base"
+    }
+  },
+  {
+    "id": "4ca3d522c45d",
+    "ts": 1796136624.198234,
+    "kind": "training",
+    "level": "info",
+    "source": "hub",
+    "message": "Started specialization job for 'sample-shop-assistant'",
+    "meta": {
+      "job_id": "job-sample-1796136624198"
+    }
+  },
+  {
+    "id": "56be300e97f2",
+    "ts": 1796136628.5995264,
+    "kind": "training",
+    "level": "info",
+    "source": "hub",
+    "message": "Job COMPLETED for 'sample-shop-assistant'",
+    "meta": {
+      "job_id": "job-sample-1796136624198"
+    }
+  },
+  {
+    "id": "3ba15d0e08a7",
+    "ts": 1796136628.6318295,
+    "kind": "training",
+    "level": "info",
+    "source": "hub",
+    "message": "Started specialization job for 'sample-shop-assistant'",
+    "meta": {
+      "job_id": "job-sample-1796136628631"
+    }
+  },
+  {
+    "id": "785360e9afaf",
+    "ts": 1796136633.9297175,
+    "kind": "training",
+    "level": "info",
+    "source": "hub",
+    "message": "Job COMPLETED for 'sample-shop-assistant'",
+    "meta": {
+      "job_id": "job-sample-1796136628631"
+    }
+  },
+  {
+    "id": "32929585b588",
+    "ts": 1796136633.9352448,
+    "kind": "sample",
+    "level": "info",
+    "source": "hub",
+    "message": "Sample workspace is ready",
+    "meta": {}
+  },
+  {
+    "id": "fada96f87603",
+    "ts": 1796136689.6044323,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "9666c6538a01",
+    "ts": 1796136689.6104608,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "466a1d0c573a",
+    "ts": 1796136689.6176326,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "b6312a12cd4c",
+    "ts": 1796136692.0529613,
+    "kind": "registry",
+    "level": "info",
+    "source": "hub",
+    "message": "Removed model 'sample-shop-assistant'",
+    "meta": {
+      "id": "sample-shop-assistant",
+      "deleted_files": true
+    }
+  },
+  {
+    "id": "47d461081d9e",
+    "ts": 1796136692.0615587,
+    "kind": "instances",
+    "level": "info",
+    "source": "hub",
+    "message": "Deleted instance 'sample-shop-assistant'",
+    "meta": {
+      "id": "sample-shop-assistant"
+    }
+  },
+  {
+    "id": "c466ca4c3ce2",
+    "ts": 1796136692.126745,
+    "kind": "registry",
+    "level": "info",
+    "source": "hub",
+    "message": "Removed model 'sample-base'",
+    "meta": {
+      "id": "sample-base",
+      "deleted_files": true
+    }
+  },
+  {
+    "id": "0570f4e590f1",
+    "ts": 1796136692.135394,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Deleted domain 'support-desk-starter-2'",
+    "meta": {
+      "id": "support-desk-starter-2"
+    }
+  },
+  {
+    "id": "e3e0b64e98da",
+    "ts": 1796136692.1497111,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Removed dataset 'sample-general'",
+    "meta": {
+      "id": "sample-general"
+    }
+  },
+  {
+    "id": "765fe8b877a8",
+    "ts": 1796136692.1655684,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Removed dataset 'sample-chat'",
+    "meta": {
+      "id": "sample-chat"
+    }
+  },
+  {
+    "id": "054a64b99380",
+    "ts": 1796136692.18603,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Removed dataset 'sample-shop'",
+    "meta": {
+      "id": "sample-shop"
+    }
+  },
+  {
+    "id": "5bff7e750227",
+    "ts": 1796136692.2045367,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Removed dataset 'sample-agent-traces'",
+    "meta": {
+      "id": "sample-agent-traces"
+    }
+  },
+  {
+    "id": "a07198e87884",
+    "ts": 1796136692.2122123,
+    "kind": "sample",
+    "level": "info",
+    "source": "hub",
+    "message": "Removed sample workspace (7 items)",
+    "meta": {}
+  },
+  {
+    "id": "7ddf8958d003",
+    "ts": 1796136694.3995676,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'sample-general' (86 samples)",
+    "meta": {
+      "id": "sample-general"
+    }
+  },
+  {
+    "id": "39a47faa5896",
+    "ts": 1796136694.4174125,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'sample-chat' (40 samples)",
+    "meta": {
+      "id": "sample-chat"
+    }
+  },
+  {
+    "id": "8d51f019eb60",
+    "ts": 1796136694.4340448,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'sample-shop' (110 samples)",
+    "meta": {
+      "id": "sample-shop"
+    }
+  },
+  {
+    "id": "9b884ab037dd",
+    "ts": 1796136694.4449036,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Created domain 'sample-support-desk'",
+    "meta": {
+      "id": "sample-support-desk"
+    }
+  },
+  {
+    "id": "e04f7eb36252",
+    "ts": 1796136694.4628007,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Ran 'sample-support-desk' with reference: 4/4 passed",
+    "meta": {
+      "id": "sample-support-desk",
+      "run": "98cfd60457"
+    }
+  },
+  {
+    "id": "3732e9b1a8ef",
+    "ts": 1796136694.4831593,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'sample-agent-traces' (10 samples)",
+    "meta": {
+      "id": "sample-agent-traces"
+    }
+  },
+  {
+    "id": "13d0c443a6d7",
+    "ts": 1796136694.5266302,
+    "kind": "training",
+    "level": "info",
+    "source": "hub",
+    "message": "Started scratch job for 'sample-base'",
+    "meta": {
+      "job_id": "job-sample-1796136694526"
+    }
+  },
+  {
+    "id": "837655882656",
+    "ts": 1796136708.461308,
+    "kind": "training",
+    "level": "info",
+    "source": "hub",
+    "message": "Job COMPLETED for 'sample-base'",
+    "meta": {
+      "job_id": "job-sample-1796136694526"
+    }
+  },
+  {
+    "id": "f07c4b3d31eb",
+    "ts": 1796136708.5100543,
+    "kind": "instances",
+    "level": "info",
+    "source": "hub",
+    "message": "Locked base 'sample-base'",
+    "meta": {
+      "id": "sample-base"
+    }
+  },
+  {
+    "id": "3652fbda6dd4",
+    "ts": 1796136708.5702055,
+    "kind": "instances",
+    "level": "info",
+    "source": "hub",
+    "message": "Created instance 'sample-shop-assistant' from 'sample-base'",
+    "meta": {
+      "id": "sample-shop-assistant",
+      "base": "sample-base"
+    }
+  },
+  {
+    "id": "a119e99017e7",
+    "ts": 1796136708.6058202,
+    "kind": "training",
+    "level": "info",
+    "source": "hub",
+    "message": "Started specialization job for 'sample-shop-assistant'",
+    "meta": {
+      "job_id": "job-sample-1796136708605"
+    }
+  },
+  {
+    "id": "301337a1c9c1",
+    "ts": 1796136715.2292254,
+    "kind": "training",
+    "level": "info",
+    "source": "hub",
+    "message": "Job COMPLETED for 'sample-shop-assistant'",
+    "meta": {
+      "job_id": "job-sample-1796136708605"
+    }
+  },
+  {
+    "id": "1e75b7215931",
+    "ts": 1796136715.278511,
+    "kind": "training",
+    "level": "info",
+    "source": "hub",
+    "message": "Started specialization job for 'sample-shop-assistant'",
+    "meta": {
+      "job_id": "job-sample-1796136715278"
+    }
+  },
+  {
+    "id": "af69871909ef",
+    "ts": 1796136723.077704,
+    "kind": "training",
+    "level": "info",
+    "source": "hub",
+    "message": "Job COMPLETED for 'sample-shop-assistant'",
+    "meta": {
+      "job_id": "job-sample-1796136715278"
+    }
+  },
+  {
+    "id": "92eb91b55d76",
+    "ts": 1796136723.0863419,
+    "kind": "sample",
+    "level": "info",
+    "source": "hub",
+    "message": "Sample workspace is ready",
+    "meta": {}
+  },
+  {
+    "id": "d2030790da4b",
+    "ts": 1796136829.0920513,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Ran 'sample-support-desk' with reference: 4/4 passed",
+    "meta": {
+      "id": "sample-support-desk",
+      "run": "03005d11b7"
+    }
+  },
+  {
+    "id": "de171d55008c",
+    "ts": 1796136892.5607018,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'support-chats' (2 samples)",
+    "meta": {
+      "id": "support-chats"
+    }
+  },
+  {
+    "id": "55551fa9929f",
+    "ts": 1796136892.581908,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'builtin-code-algorithms' (600 samples)",
+    "meta": {
+      "id": "builtin-code-algorithms"
+    }
+  },
+  {
+    "id": "cfafb9a7f7fc",
+    "ts": 1796136892.597941,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Removed dataset 'support-chats'",
+    "meta": {
+      "id": "support-chats"
+    }
+  },
+  {
+    "id": "9ce4f340cffb",
+    "ts": 1796136892.6186383,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'mixed-folder' from path",
+    "meta": {
+      "id": "mixed-folder",
+      "origin": "C:\\Users\\CSE-TECH-04\\AppData\\Local\\Temp\\pytest-of-CSE-TECH-04\\pytest-7\\test_include_from_path_folder0\\incoming"
+    }
+  },
+  {
+    "id": "59e37ab67c70",
+    "ts": 1796136892.6369789,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'builtin-code-algorithms' (600 samples)",
+    "meta": {
+      "id": "builtin-code-algorithms"
+    }
+  },
+  {
+    "id": "bbf895d7aff2",
+    "ts": 1796136892.6904426,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Created domain 'support-desk-starter'",
+    "meta": {
+      "id": "support-desk-starter"
+    }
+  },
+  {
+    "id": "1910879abc19",
+    "ts": 1796136892.706915,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Ran 'support-desk-starter' with reference: 4/4 passed",
+    "meta": {
+      "id": "support-desk-starter",
+      "run": "66a652a24d"
+    }
+  },
+  {
+    "id": "c3224c7862af",
+    "ts": 1796136892.7159493,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Deleted domain 'support-desk-starter'",
+    "meta": {
+      "id": "support-desk-starter"
+    }
+  },
+  {
+    "id": "fd96843b82da",
+    "ts": 1796136892.7391753,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Created domain 'support-desk-starter'",
+    "meta": {
+      "id": "support-desk-starter"
+    }
+  },
+  {
+    "id": "555c2918f94b",
+    "ts": 1796136892.7520266,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Ran 'support-desk-starter' with reference: 4/4 passed",
+    "meta": {
+      "id": "support-desk-starter",
+      "run": "92e15eb06b"
+    }
+  },
+  {
+    "id": "51f19f0c1f73",
+    "ts": 1796136892.7668474,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'support-desk-starter-traces-92e15e' (10 samples)",
+    "meta": {
+      "id": "support-desk-starter-traces-92e15e"
+    }
+  },
+  {
+    "id": "1d070304d08b",
+    "ts": 1796136892.7912223,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'builtin-code-algorithms' (600 samples)",
+    "meta": {
+      "id": "builtin-code-algorithms"
+    }
+  },
+  {
+    "id": "09f0548faa87",
+    "ts": 1796136892.8078706,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Created domain 'support-desk-starter'",
+    "meta": {
+      "id": "support-desk-starter"
+    }
+  },
+  {
+    "id": "bb238c8033ec",
+    "ts": 1796136892.8189898,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Ran 'support-desk-starter' with reference: 1/1 passed",
+    "meta": {
+      "id": "support-desk-starter",
+      "run": "21decc6b1e"
+    }
+  },
+  {
+    "id": "eaeb28197f1c",
+    "ts": 1796136893.023332,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Created domain 'support-desk-starter'",
+    "meta": {
+      "id": "support-desk-starter"
+    }
+  },
+  {
+    "id": "c4919a2fe167",
+    "ts": 1796136893.0894105,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Ran 'support-desk-starter' with reference: 4/4 passed",
+    "meta": {
+      "id": "support-desk-starter",
+      "run": "f287e09836"
+    }
+  },
+  {
+    "id": "cf78131143de",
+    "ts": 1796136893.1298673,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'support-desk-starter-traces-f287e0' (10 samples)",
+    "meta": {
+      "id": "support-desk-starter-traces-f287e0"
+    }
+  },
+  {
+    "id": "d3566000aeb9",
+    "ts": 1796136893.156693,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Deleted domain 'support-desk-starter'",
+    "meta": {
+      "id": "support-desk-starter"
+    }
+  },
+  {
+    "id": "83eb9d9d043c",
+    "ts": 1796136893.1814947,
+    "kind": "registry",
+    "level": "info",
+    "source": "hub",
+    "message": "Registered model 'demo-ollama' (ollama)",
+    "meta": {
+      "id": "demo-ollama"
+    }
+  },
+  {
+    "id": "3a45cfffbc83",
+    "ts": 1796136893.1939526,
+    "kind": "registry",
+    "level": "info",
+    "source": "hub",
+    "message": "Removed model 'demo-ollama'",
+    "meta": {
+      "id": "demo-ollama",
+      "deleted_files": false
+    }
+  },
+  {
+    "id": "f11cdbaa3e52",
+    "ts": 1796136986.3116853,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "83efd0477dea",
+    "ts": 1796136986.3193579,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "7a2e8eb666e6",
+    "ts": 1796136986.3268473,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "3f30278cf616",
+    "ts": 1796136993.4521723,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "0b1209065bb2",
+    "ts": 1796136993.4610705,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "4951766a5c87",
+    "ts": 1796136993.467779,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "906c69ef15a5",
+    "ts": 1796137102.7555676,
+    "kind": "registry",
+    "level": "info",
+    "source": "hub",
+    "message": "Removed model 'sample-base'",
+    "meta": {
+      "id": "sample-base",
+      "deleted_files": true
+    }
+  },
+  {
+    "id": "351fdd308369",
+    "ts": 1796137102.778227,
+    "kind": "registry",
+    "level": "info",
+    "source": "hub",
+    "message": "Removed model 'sample-shop-assistant'",
+    "meta": {
+      "id": "sample-shop-assistant",
+      "deleted_files": true
+    }
+  },
+  {
+    "id": "3cc1e7990023",
+    "ts": 1796137102.7872891,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Deleted domain 'sample-support-desk'",
+    "meta": {
+      "id": "sample-support-desk"
+    }
+  },
+  {
+    "id": "a09aa4af8dd4",
+    "ts": 1796137102.8030095,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Removed dataset 'sample-general'",
+    "meta": {
+      "id": "sample-general"
+    }
+  },
+  {
+    "id": "a38dcee13586",
+    "ts": 1796137102.8165212,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Removed dataset 'sample-chat'",
+    "meta": {
+      "id": "sample-chat"
+    }
+  },
+  {
+    "id": "1dd750cc3110",
+    "ts": 1796137102.8285692,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Removed dataset 'sample-shop'",
+    "meta": {
+      "id": "sample-shop"
+    }
+  },
+  {
+    "id": "1512cd7d0c8e",
+    "ts": 1796137102.8406148,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Removed dataset 'sample-agent-traces'",
+    "meta": {
+      "id": "sample-agent-traces"
+    }
+  },
+  {
+    "id": "00f465d550e4",
+    "ts": 1796137102.8488398,
+    "kind": "sample",
+    "level": "info",
+    "source": "hub",
+    "message": "Removed sample workspace (7 items)",
+    "meta": {}
+  },
+  {
+    "id": "a44fb5a86ea1",
+    "ts": 1796137103.0008948,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'sample-general' (86 samples)",
+    "meta": {
+      "id": "sample-general"
+    }
+  },
+  {
+    "id": "addec1d4f3b1",
+    "ts": 1796137103.0191507,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'sample-chat' (40 samples)",
+    "meta": {
+      "id": "sample-chat"
+    }
+  },
+  {
+    "id": "82aab7c93ab7",
+    "ts": 1796137103.0354276,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'sample-shop' (110 samples)",
+    "meta": {
+      "id": "sample-shop"
+    }
+  },
+  {
+    "id": "1962f9922a5a",
+    "ts": 1796137103.0470037,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Created domain 'sample-support-desk'",
+    "meta": {
+      "id": "sample-support-desk"
+    }
+  },
+  {
+    "id": "6f16a732bc3e",
+    "ts": 1796137103.0675364,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Ran 'sample-support-desk' with reference: 4/4 passed",
+    "meta": {
+      "id": "sample-support-desk",
+      "run": "4449b6bcc7"
+    }
+  },
+  {
+    "id": "c1fda55668f4",
+    "ts": 1796137103.0862846,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'sample-agent-traces' (10 samples)",
+    "meta": {
+      "id": "sample-agent-traces"
+    }
+  },
+  {
+    "id": "60c1f0826b0c",
+    "ts": 1796137103.1186554,
+    "kind": "training",
+    "level": "info",
+    "source": "hub",
+    "message": "Started scratch job for 'sample-base'",
+    "meta": {
+      "job_id": "job-sample-1796137103117"
+    }
+  },
+  {
+    "id": "d910eb652f87",
+    "ts": 1796137110.0801601,
+    "kind": "training",
+    "level": "info",
+    "source": "hub",
+    "message": "Job COMPLETED for 'sample-base'",
+    "meta": {
+      "job_id": "job-sample-1796137103117"
+    }
+  },
+  {
+    "id": "c7cbcf9a4baf",
+    "ts": 1796137110.126402,
+    "kind": "instances",
+    "level": "info",
+    "source": "hub",
+    "message": "Locked base 'sample-base'",
+    "meta": {
+      "id": "sample-base"
+    }
+  },
+  {
+    "id": "a24a09228237",
+    "ts": 1796137110.188343,
+    "kind": "instances",
+    "level": "info",
+    "source": "hub",
+    "message": "Created instance 'sample-shop-assistant' from 'sample-base'",
+    "meta": {
+      "id": "sample-shop-assistant",
+      "base": "sample-base"
+    }
+  },
+  {
+    "id": "e78e70080eb5",
+    "ts": 1796137110.23379,
+    "kind": "training",
+    "level": "info",
+    "source": "hub",
+    "message": "Started specialization job for 'sample-shop-assistant'",
+    "meta": {
+      "job_id": "job-sample-1796137110233"
+    }
+  },
+  {
+    "id": "3a229be47fa8",
+    "ts": 1796137115.7695532,
+    "kind": "training",
+    "level": "info",
+    "source": "hub",
+    "message": "Job COMPLETED for 'sample-shop-assistant'",
+    "meta": {
+      "job_id": "job-sample-1796137110233"
+    }
+  },
+  {
+    "id": "c7fe57c8eab3",
+    "ts": 1796137115.8226523,
+    "kind": "training",
+    "level": "info",
+    "source": "hub",
+    "message": "Started specialization job for 'sample-shop-assistant'",
+    "meta": {
+      "job_id": "job-sample-1796137115822"
+    }
+  },
+  {
+    "id": "d1f9d22f34c6",
+    "ts": 1796137124.0852315,
+    "kind": "training",
+    "level": "info",
+    "source": "hub",
+    "message": "Job COMPLETED for 'sample-shop-assistant'",
+    "meta": {
+      "job_id": "job-sample-1796137115822"
+    }
+  },
+  {
+    "id": "f5f14d54dd46",
+    "ts": 1796137124.0928965,
+    "kind": "sample",
+    "level": "info",
+    "source": "hub",
+    "message": "Sample workspace is ready",
+    "meta": {}
+  },
+  {
+    "id": "8c2d0349fb22",
+    "ts": 1796137310.847528,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'Custom-GPT-Micro'",
+    "meta": {
+      "id": "Custom-GPT-Micro"
+    }
+  },
+  {
+    "id": "09b28d49ed22",
+    "ts": 1796137310.858557,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'Custom-GPT-Micro' (local)",
+    "meta": {
+      "id": "Custom-GPT-Micro",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "115c4354e886",
+    "ts": 1796137339.8745053,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Unloaded 'Custom-GPT-Micro' from memory",
+    "meta": {
+      "id": "Custom-GPT-Micro"
+    }
+  },
+  {
+    "id": "c214b2d3ad55",
+    "ts": 1796137468.807367,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "5a5ace103b94",
+    "ts": 1796137468.8150392,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "2fe750963166",
+    "ts": 1796137468.8219867,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "23128cb30c8d",
+    "ts": 1796137476.0007906,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "e13526d69308",
+    "ts": 1796137476.0094402,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "fc5870e580c2",
+    "ts": 1796137476.01697,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "c6bf699fceba",
+    "ts": 1796137483.2505827,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "26d41ed12dec",
+    "ts": 1796137483.2591884,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "8d031fedae1d",
+    "ts": 1796137483.2666826,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "2472d385b05a",
+    "ts": 1796137491.1928322,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "d38416072819",
+    "ts": 1796137491.2003794,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "80ee610e8b52",
+    "ts": 1796137491.206648,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "11becefbc161",
+    "ts": 1796137498.955276,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "4bbdde489bc6",
+    "ts": 1796137498.9633272,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "7bcb5bf7aef3",
+    "ts": 1796137498.9702241,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "9bcc399e5438",
+    "ts": 1796137506.285452,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "32aed8eaaee4",
+    "ts": 1796137506.2928529,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "12c1a8f64408",
+    "ts": 1796137506.3004186,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "b1f414f66efe",
+    "ts": 1796137514.020527,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Activated 'GPT-Mini-256'",
+    "meta": {
+      "id": "GPT-Mini-256"
+    }
+  },
+  {
+    "id": "73fe94f38be6",
+    "ts": 1796137514.0291393,
+    "kind": "runtime",
+    "level": "info",
+    "source": "hub",
+    "message": "Loaded 'GPT-Mini-256' (local)",
+    "meta": {
+      "id": "GPT-Mini-256",
+      "provider": "local"
+    }
+  },
+  {
+    "id": "5053af40d74c",
+    "ts": 1796137514.0351772,
+    "kind": "hub",
+    "level": "info",
+    "source": "hub",
+    "message": "Control plane online. Active model: GPT-Mini-256",
+    "meta": {}
+  },
+  {
+    "id": "f4164d960960",
+    "ts": 1796137560.1338463,
+    "kind": "registry",
+    "level": "info",
+    "source": "hub",
+    "message": "Removed model 'sample-base'",
+    "meta": {
+      "id": "sample-base",
+      "deleted_files": true
+    }
+  },
+  {
+    "id": "9049b6eff46f",
+    "ts": 1796137560.1650882,
+    "kind": "registry",
+    "level": "info",
+    "source": "hub",
+    "message": "Removed model 'sample-shop-assistant'",
+    "meta": {
+      "id": "sample-shop-assistant",
+      "deleted_files": true
+    }
+  },
+  {
+    "id": "2509c3ba4076",
+    "ts": 1796137560.1731694,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Deleted domain 'sample-support-desk'",
+    "meta": {
+      "id": "sample-support-desk"
+    }
+  },
+  {
+    "id": "4db0fb3baefd",
+    "ts": 1796137560.1859753,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Removed dataset 'sample-general'",
+    "meta": {
+      "id": "sample-general"
+    }
+  },
+  {
+    "id": "620d22e43eaf",
+    "ts": 1796137560.2011616,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Removed dataset 'sample-chat'",
+    "meta": {
+      "id": "sample-chat"
+    }
+  },
+  {
+    "id": "25c15ccb6333",
+    "ts": 1796137560.2176855,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Removed dataset 'sample-shop'",
+    "meta": {
+      "id": "sample-shop"
+    }
+  },
+  {
+    "id": "f376a2c04fc5",
+    "ts": 1796137560.230506,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Removed dataset 'sample-agent-traces'",
+    "meta": {
+      "id": "sample-agent-traces"
+    }
+  },
+  {
+    "id": "7d27f78488b3",
+    "ts": 1796137560.239552,
+    "kind": "sample",
+    "level": "info",
+    "source": "hub",
+    "message": "Removed sample workspace (7 items)",
+    "meta": {}
+  },
+  {
+    "id": "5f771b21d8a5",
+    "ts": 1796137560.3791776,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'sample-general' (86 samples)",
+    "meta": {
+      "id": "sample-general"
+    }
+  },
+  {
+    "id": "b35c85221e38",
+    "ts": 1796137560.3984406,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'sample-chat' (40 samples)",
+    "meta": {
+      "id": "sample-chat"
+    }
+  },
+  {
+    "id": "fcfd58383a6c",
+    "ts": 1796137560.4342017,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'sample-shop' (110 samples)",
+    "meta": {
+      "id": "sample-shop"
+    }
+  },
+  {
+    "id": "a56e98d90600",
+    "ts": 1796137560.4457633,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Created domain 'sample-support-desk'",
+    "meta": {
+      "id": "sample-support-desk"
+    }
+  },
+  {
+    "id": "74cf9a0cdb4e",
+    "ts": 1796137560.4613066,
+    "kind": "domain",
+    "level": "info",
+    "source": "hub",
+    "message": "Ran 'sample-support-desk' with reference: 4/4 passed",
+    "meta": {
+      "id": "sample-support-desk",
+      "run": "6c88c2efd5"
+    }
+  },
+  {
+    "id": "4c021cbe42a5",
+    "ts": 1796137560.4749625,
+    "kind": "dataset",
+    "level": "info",
+    "source": "hub",
+    "message": "Included dataset 'sample-agent-traces' (10 samples)",
+    "meta": {
+      "id": "sample-agent-traces"
+    }
+  },
+  {
+    "id": "5ebb7d1ddab4",
+    "ts": 1796137560.5099618,
+    "kind": "training",
+    "level": "info",
+    "source": "hub",
+    "message": "Started scratch job for 'sample-base'",
+    "meta": {
+      "job_id": "job-sample-1796137560509"
+    }
+  },
+  {
+    "id": "bd3b32177977",
+    "ts": 1796137569.0781074,
+    "kind": "training",
+    "level": "info",
+    "source": "hub",
+    "message": "Job COMPLETED for 'sample-base'",
+    "meta": {
+      "job_id": "job-sample-1796137560509"
+    }
+  },
+  {
+    "id": "b6583b200485",
+    "ts": 1796137569.1487768,
+    "kind": "instances",
+    "level": "info",
+    "source": "hub",
+    "message": "Locked base 'sample-base'",
+    "meta": {
+      "id": "sample-base"
+    }
+  },
+  {
+    "id": "17c65e287085",
+    "ts": 1796137569.3149312,
+    "kind": "instances",
+    "level": "info",
+    "source": "hub",
+    "message": "Created instance 'sample-shop-assistant' from 'sample-base'",
+    "meta": {
+      "id": "sample-shop-assistant",
+      "base": "sample-base"
+    }
+  },
+  {
+    "id": "1075ce42321e",
+    "ts": 1796137569.368034,
+    "kind": "training",
+    "level": "info",
+    "source": "hub",
+    "message": "Started specialization job for 'sample-shop-assistant'",
+    "meta": {
+      "job_id": "job-sample-1796137569368"
+    }
+  },
+  {
+    "id": "50b413634a61",
+    "ts": 1796137575.1530051,
+    "kind": "training",
+    "level": "info",
+    "source": "hub",
+    "message": "Job COMPLETED for 'sample-shop-assistant'",
+    "meta": {
+      "job_id": "job-sample-1796137569368"
+    }
+  },
+  {
+    "id": "1940fcb46890",
+    "ts": 1796137575.1888146,
+    "kind": "training",
+    "level": "info",
+    "source": "hub",
+    "message": "Started specialization job for 'sample-shop-assistant'",
+    "meta": {
+      "job_id": "job-sample-1796137575188"
+    }
+  },
+  {
+    "id": "ed7ce20f439a",
+    "ts": 1796137581.1762197,
+    "kind": "training",
+    "level": "info",
+    "source": "hub",
+    "message": "Job COMPLETED for 'sample-shop-assistant'",
+    "meta": {
+      "job_id": "job-sample-1796137575188"
+    }
+  },
+  {
+    "id": "5140eb3692b3",
+    "ts": 1796137581.1827824,
+    "kind": "sample",
+    "level": "info",
+    "source": "hub",
+    "message": "Sample workspace is ready",
+    "meta": {}
   }
 ]

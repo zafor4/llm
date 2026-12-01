@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+﻿import React, { useState, useEffect, useCallback } from 'react';
 import Sidebar from './components/Sidebar';
 import DashboardApp from './components/DashboardApp';
 import ChatbotApp from './components/ChatbotApp';
@@ -9,6 +9,8 @@ import BenchmarksApp from './components/BenchmarksApp';
 import ApiGatewayApp from './components/ApiGatewayApp';
 import ResourcesApp from './components/ResourcesApp';
 import DatasetsApp from './components/DatasetsApp';
+import DomainsApp from './components/DomainsApp';
+import InstancesApp from './components/InstancesApp';
 import './App.css';
 
 export default function App() {
@@ -19,6 +21,7 @@ export default function App() {
   const [loadedModels, setLoadedModels] = useState([]);
   const [continueTarget, setContinueTarget] = useState(null);
   const [trainDatasetId, setTrainDatasetId] = useState(null);
+  const [instanceBase, setInstanceBase] = useState(null);
 
   const fetchVitals = useCallback(async () => {
     try {
@@ -47,6 +50,8 @@ export default function App() {
     }
   }, []);
 
+  const clearInstanceBase = useCallback(() => setInstanceBase(null), []);
+
   const refreshHub = useCallback(() => {
     fetchVitals();
     fetchModels();
@@ -59,15 +64,17 @@ export default function App() {
   }, [refreshHub, fetchVitals]);
 
   const titles = {
-    dashboard: ['Home', 'Start here. Train, add, or try a model.'],
-    models: ['Models', 'Everything you own, plus what is in memory.'],
-    resources: ['Resources', 'See this computer, include models, and free memory.'],
-    datasets: ['Datasets', 'Include training data, then attach it to any local model.'],
-    training: ['Train', 'Create a new model or improve one you already have.'],
-    chat: ['Chat', 'A quick way to talk to the model you are using.'],
+    dashboard: ['Home', 'Your workspace at a glance.'],
+    datasets: ['Datasets', 'Training data you can reuse for any model. Add a file, a folder, or pasted text.'],
+    training: ['Train a base', 'Create a base model from scratch, or keep training one you already have.'],
+    models: ['Models', 'Pick the model you are using, or add one from Hugging Face or Ollama.'],
+    instances: ['Instances', 'A base stays untouched. An instance is a copy of it specialized for one domain, with versions you can roll back.'],
+    domains: ['Domains', 'A field with its tools and practice tasks. Measure models in it and turn good runs into training data.'],
+    chat: ['Chat', 'Talk to the model you are using.'],
     agent: ['Tasks', 'Watch an agent work through a practice job.'],
+    resources: ['Resources', 'Watch this computer and free memory.'],
     gateway: ['Connect', 'Let other apps use your models.'],
-    benchmarks: ['Health', 'Checks and recorded results.'],
+    benchmarks: ['Health', 'Recorded results and a quick check that everything works.'],
   };
 
   return (
@@ -75,7 +82,6 @@ export default function App() {
       <Sidebar
         activeApp={activeApp}
         setActiveApp={setActiveApp}
-        activeModel={activeModel}
         vitals={vitals}
       />
 
@@ -87,8 +93,8 @@ export default function App() {
             </h2>
             <p className="hint">{titles[activeApp]?.[1]}</p>
           </div>
-          <button className="btn btn-secondary" onClick={() => setActiveApp('models')}>
-            Using {activeModel || 'none'} · change
+          <button className="btn btn-secondary" title="Chat, Tasks and Connect use this model" onClick={() => setActiveApp('models')}>
+            Using: {activeModel || (Object.keys(vitals).length ? 'no model' : '…')} · change
           </button>
         </header>
 
@@ -97,9 +103,7 @@ export default function App() {
             <DashboardApp
               vitals={vitals}
               setActiveApp={setActiveApp}
-              activeModel={activeModel}
-              modelsList={modelsList}
-              loadedModels={loadedModels}
+              onRefresh={refreshHub}
             />
           )}
           {activeApp === 'chat' && (
@@ -130,6 +134,28 @@ export default function App() {
               }}
             />
           )}
+          {activeApp === 'instances' && (
+            <InstancesApp
+              preselectBase={instanceBase}
+              onBaseConsumed={clearInstanceBase}
+              onSelectModel={(m) => {
+                setActiveModel(m);
+                refreshHub();
+              }}
+              onRefresh={refreshHub}
+              onNeedDataset={() => setActiveApp('datasets')}
+              onGoDomains={() => setActiveApp('domains')}
+            />
+          )}
+          {activeApp === 'domains' && (
+            <DomainsApp
+              modelsList={modelsList}
+              onUseForTraining={(id) => {
+                setTrainDatasetId(id);
+                setActiveApp('training');
+              }}
+            />
+          )}
           {activeApp === 'models' && (
             <ModelsFleetApp
               activeModel={activeModel}
@@ -137,6 +163,10 @@ export default function App() {
               onSelectModel={(m) => {
                 setActiveModel(m);
                 refreshHub();
+              }}
+              onCreateInstance={(id) => {
+                setInstanceBase(id);
+                setActiveApp('instances');
               }}
               onContinueTrain={(id) => {
                 setContinueTarget(id);

@@ -160,6 +160,11 @@ def patch_model(model_id: str, req: UpdateModelRequest):
 def delete_model(model_id: str, delete_files: bool = False):
     if get_model(model_id) is None:
         raise HTTPException(status_code=404, detail="Model not found")
+    from src.hub.instances import instance_count
+
+    dependants = instance_count(model_id)
+    if dependants:
+        raise HTTPException(status_code=400, detail=f"{dependants} instance(s) were made from this base. Delete them first.")
     if model_id in {m["id"] for m in loaded_models()}:
         unload(model_id)
     ok = remove_model(model_id, delete_files=delete_files)

@@ -8,5 +8,421 @@
     "best_val_loss": 2.6656278371810913,
     "steps": 100,
     "finished_at": 1792858662.8231053
+  },
+  {
+    "job_id": "job-sample-1796136615798",
+    "model_name": "sample-base",
+    "mode": "scratch",
+    "base_model": null,
+    "instance_id": "",
+    "finished_at": 1796136624.065583,
+    "dataset_id": "sample-general",
+    "dataset_ids": [
+      "sample-general",
+      "sample-chat"
+    ],
+    "dataset_name": "Sample: everyday sentences + Sample: short conversations",
+    "sample_count": 126,
+    "replay": null,
+    "allocation": {
+      "device": "cpu",
+      "requested_device": "cpu",
+      "cpu_threads": null,
+      "gpu_memory_fraction": null,
+      "mixed_precision": false
+    },
+    "metrics": null,
+    "status": "COMPLETED",
+    "best_val_loss": 1.979576587677002,
+    "steps": 120
+  },
+  {
+    "job_id": "job-sample-1796136624198",
+    "model_name": "sample-shop-assistant",
+    "mode": "continue",
+    "base_model": "sample-shop-assistant",
+    "instance_id": "sample-shop-assistant",
+    "finished_at": 1796136628.5980225,
+    "dataset_id": "sample-shop",
+    "dataset_ids": [
+      "sample-shop"
+    ],
+    "dataset_name": "Sample: shop orders and policies",
+    "sample_count": 110,
+    "replay": {
+      "dataset_id": "sample-general",
+      "ratio": 0.25,
+      "samples": 31
+    },
+    "allocation": {
+      "device": "cpu",
+      "requested_device": "cpu",
+      "cpu_threads": null,
+      "gpu_memory_fraction": null,
+      "mixed_precision": false
+    },
+    "metrics": {
+      "domain_ppl_before": 258.243,
+      "reference_dataset": "sample-general",
+      "reference_ppl_before": 5.971,
+      "domain_ppl_after": 6.535,
+      "reference_ppl_after": 10.027,
+      "retention_ratio": 1.679,
+      "best_val_loss": 1.8772138357162476
+    },
+    "status": "COMPLETED",
+    "best_val_loss": 1.8772138357162476,
+    "steps": 80
+  },
+  {
+    "job_id": "job-sample-1796136628631",
+    "model_name": "sample-shop-assistant",
+    "mode": "continue",
+    "base_model": "sample-shop-assistant",
+    "instance_id": "sample-shop-assistant",
+    "finished_at": 1796136633.9276197,
+    "dataset_id": "sample-shop",
+    "dataset_ids": [
+      "sample-shop",
+      "sample-agent-traces"
+    ],
+    "dataset_name": "Sample: shop orders and policies + Sample agent traces",
+    "sample_count": 120,
+    "replay": {
+      "dataset_id": "sample-chat",
+      "ratio": 0.25,
+      "samples": 34
+    },
+    "allocation": {
+      "device": "cpu",
+      "requested_device": "cpu",
+      "cpu_threads": null,
+      "gpu_memory_fraction": null,
+      "mixed_precision": false
+    },
+    "metrics": {
+      "domain_ppl_before": 286.958,
+      "reference_dataset": "sample-chat",
+      "reference_ppl_before": 70.448,
+      "domain_ppl_after": 14.674,
+      "reference_ppl_after": 16.376,
+      "retention_ratio": 0.232,
+      "best_val_loss": 2.6860921382904053
+    },
+    "status": "COMPLETED",
+    "best_val_loss": 2.6860921382904053,
+    "steps": 80
+  },
+  {
+    "job_id": "job-sample-1796136694526",
+    "model_name": "sample-base",
+    "mode": "scratch",
+    "base_model": null,
+    "instance_id": "",
+    "finished_at": 1796136708.459789,
+    "dataset_id": "sample-general",
+    "dataset_ids": [
+      "sample-general",
+      "sample-chat"
+    ],
+    "dataset_name": "Sample: everyday sentences + Sample: short conversations",
+    "sample_count": 126,
+    "replay": null,
+    "allocation": {
+      "device": "cpu",
+      "requested_device": "cpu",
+      "cpu_threads": null,
+      "gpu_memory_fraction": null,
+      "mixed_precision": false
+    },
+    "metrics": null,
+    "status": "COMPLETED",
+    "best_val_loss": 2.0309343338012695,
+    "steps": 120
+  },
+  {
+    "job_id": "job-sample-1796136708605",
+    "model_name": "sample-shop-assistant",
+    "mode": "continue",
+    "base_model": "sample-shop-assistant",
+    "instance_id": "sample-shop-assistant",
+    "finished_at": 1796136715.2272112,
+    "dataset_id": "sample-shop",
+    "dataset_ids": [
+      "sample-shop"
+    ],
+    "dataset_name": "Sample: shop orders and policies",
+    "sample_count": 110,
+    "replay": {
+      "dataset_id": "sample-general",
+      "ratio": 0.25,
+      "samples": 31
+    },
+    "allocation": {
+      "device": "cpu",
+      "requested_device": "cpu",
+      "cpu_threads": null,
+      "gpu_memory_fraction": null,
+      "mixed_precision": false
+    },
+    "metrics": {
+      "domain_ppl_before": 249.704,
+      "reference_dataset": "sample-general",
+      "reference_ppl_before": 6.364,
+      "domain_ppl_after": 6.649,
+      "reference_ppl_after": 9.912,
+      "retention_ratio": 1.558,
+      "best_val_loss": 1.8944580554962158
+    },
+    "status": "COMPLETED",
+    "best_val_loss": 1.8944580554962158,
+    "steps": 80
+  },
+  {
+    "job_id": "job-sample-1796136715278",
+    "model_name": "sample-shop-assistant",
+    "mode": "continue",
+    "base_model": "sample-shop-assistant",
+    "instance_id": "sample-shop-assistant",
+    "finished_at": 1796136723.0741243,
+    "dataset_id": "sample-shop",
+    "dataset_ids": [
+      "sample-shop",
+      "sample-agent-traces"
+    ],
+    "dataset_name": "Sample: shop orders and policies + Sample agent traces",
+    "sample_count": 120,
+    "replay": {
+      "dataset_id": "sample-chat",
+      "ratio": 0.25,
+      "samples": 34
+    },
+    "allocation": {
+      "device": "cpu",
+      "requested_device": "cpu",
+      "cpu_threads": null,
+      "gpu_memory_fraction": null,
+      "mixed_precision": false
+    },
+    "metrics": {
+      "domain_ppl_before": 358.723,
+      "reference_dataset": "sample-chat",
+      "reference_ppl_before": 72.136,
+      "domain_ppl_after": 13.926,
+      "reference_ppl_after": 19.361,
+      "retention_ratio": 0.268,
+      "best_val_loss": 2.633755534887314
+    },
+    "status": "COMPLETED",
+    "best_val_loss": 2.633755534887314,
+    "steps": 80
+  },
+  {
+    "job_id": "job-sample-1796137103117",
+    "model_name": "sample-base",
+    "mode": "scratch",
+    "base_model": null,
+    "instance_id": "",
+    "finished_at": 1796137110.0776458,
+    "dataset_id": "sample-general",
+    "dataset_ids": [
+      "sample-general",
+      "sample-chat"
+    ],
+    "dataset_name": "Sample: everyday sentences + Sample: short conversations",
+    "sample_count": 126,
+    "replay": null,
+    "allocation": {
+      "device": "cpu",
+      "requested_device": "cpu",
+      "cpu_threads": null,
+      "gpu_memory_fraction": null,
+      "mixed_precision": false
+    },
+    "metrics": null,
+    "status": "COMPLETED",
+    "best_val_loss": 2.0147008895874023,
+    "steps": 120
+  },
+  {
+    "job_id": "job-sample-1796137110233",
+    "model_name": "sample-shop-assistant",
+    "mode": "continue",
+    "base_model": "sample-shop-assistant",
+    "instance_id": "sample-shop-assistant",
+    "finished_at": 1796137115.7671769,
+    "dataset_id": "sample-shop",
+    "dataset_ids": [
+      "sample-shop"
+    ],
+    "dataset_name": "Sample: shop orders and policies",
+    "sample_count": 110,
+    "replay": {
+      "dataset_id": "sample-general",
+      "ratio": 0.25,
+      "samples": 31
+    },
+    "allocation": {
+      "device": "cpu",
+      "requested_device": "cpu",
+      "cpu_threads": null,
+      "gpu_memory_fraction": null,
+      "mixed_precision": false
+    },
+    "metrics": {
+      "domain_ppl_before": 256.857,
+      "reference_dataset": "sample-general",
+      "reference_ppl_before": 6.281,
+      "domain_ppl_after": 6.704,
+      "reference_ppl_after": 10.478,
+      "retention_ratio": 1.668,
+      "best_val_loss": 1.9027020931243896
+    },
+    "status": "COMPLETED",
+    "best_val_loss": 1.9027020931243896,
+    "steps": 80
+  },
+  {
+    "job_id": "job-sample-1796137115822",
+    "model_name": "sample-shop-assistant",
+    "mode": "continue",
+    "base_model": "sample-shop-assistant",
+    "instance_id": "sample-shop-assistant",
+    "finished_at": 1796137124.0832202,
+    "dataset_id": "sample-shop",
+    "dataset_ids": [
+      "sample-shop",
+      "sample-agent-traces"
+    ],
+    "dataset_name": "Sample: shop orders and policies + Sample agent traces",
+    "sample_count": 120,
+    "replay": {
+      "dataset_id": "sample-chat",
+      "ratio": 0.25,
+      "samples": 34
+    },
+    "allocation": {
+      "device": "cpu",
+      "requested_device": "cpu",
+      "cpu_threads": null,
+      "gpu_memory_fraction": null,
+      "mixed_precision": false
+    },
+    "metrics": {
+      "domain_ppl_before": 360.048,
+      "reference_dataset": "sample-chat",
+      "reference_ppl_before": 67.369,
+      "domain_ppl_after": 14.179,
+      "reference_ppl_after": 18.572,
+      "retention_ratio": 0.276,
+      "best_val_loss": 2.6517456471920013
+    },
+    "status": "COMPLETED",
+    "best_val_loss": 2.6517456471920013,
+    "steps": 80
+  },
+  {
+    "job_id": "job-sample-1796137560509",
+    "model_name": "sample-base",
+    "mode": "scratch",
+    "base_model": null,
+    "instance_id": "",
+    "finished_at": 1796137569.0760312,
+    "dataset_id": "sample-general",
+    "dataset_ids": [
+      "sample-general",
+      "sample-chat"
+    ],
+    "dataset_name": "Sample: everyday sentences + Sample: short conversations",
+    "sample_count": 126,
+    "replay": null,
+    "allocation": {
+      "device": "cpu",
+      "requested_device": "cpu",
+      "cpu_threads": null,
+      "gpu_memory_fraction": null,
+      "mixed_precision": false
+    },
+    "metrics": null,
+    "status": "COMPLETED",
+    "best_val_loss": 1.9918681383132935,
+    "steps": 120
+  },
+  {
+    "job_id": "job-sample-1796137569368",
+    "model_name": "sample-shop-assistant",
+    "mode": "continue",
+    "base_model": "sample-shop-assistant",
+    "instance_id": "sample-shop-assistant",
+    "finished_at": 1796137575.1491947,
+    "dataset_id": "sample-shop",
+    "dataset_ids": [
+      "sample-shop"
+    ],
+    "dataset_name": "Sample: shop orders and policies",
+    "sample_count": 110,
+    "replay": {
+      "dataset_id": "sample-general",
+      "ratio": 0.25,
+      "samples": 31
+    },
+    "allocation": {
+      "device": "cpu",
+      "requested_device": "cpu",
+      "cpu_threads": null,
+      "gpu_memory_fraction": null,
+      "mixed_precision": false
+    },
+    "metrics": {
+      "domain_ppl_before": 201.739,
+      "reference_dataset": "sample-general",
+      "reference_ppl_before": 6.343,
+      "domain_ppl_after": 6.346,
+      "reference_ppl_after": 9.455,
+      "retention_ratio": 1.491,
+      "best_val_loss": 1.847856879234314
+    },
+    "status": "COMPLETED",
+    "best_val_loss": 1.847856879234314,
+    "steps": 80
+  },
+  {
+    "job_id": "job-sample-1796137575188",
+    "model_name": "sample-shop-assistant",
+    "mode": "continue",
+    "base_model": "sample-shop-assistant",
+    "instance_id": "sample-shop-assistant",
+    "finished_at": 1796137581.1736183,
+    "dataset_id": "sample-shop",
+    "dataset_ids": [
+      "sample-shop",
+      "sample-agent-traces"
+    ],
+    "dataset_name": "Sample: shop orders and policies + Sample agent traces",
+    "sample_count": 120,
+    "replay": {
+      "dataset_id": "sample-chat",
+      "ratio": 0.25,
+      "samples": 34
+    },
+    "allocation": {
+      "device": "cpu",
+      "requested_device": "cpu",
+      "cpu_threads": null,
+      "gpu_memory_fraction": null,
+      "mixed_precision": false
+    },
+    "metrics": {
+      "domain_ppl_before": 340.1,
+      "reference_dataset": "sample-chat",
+      "reference_ppl_before": 67.958,
+      "domain_ppl_after": 14.061,
+      "reference_ppl_after": 17.836,
+      "retention_ratio": 0.262,
+      "best_val_loss": 2.6434107422828674
+    },
+    "status": "COMPLETED",
+    "best_val_loss": 2.6434107422828674,
+    "steps": 80
   }
 ]

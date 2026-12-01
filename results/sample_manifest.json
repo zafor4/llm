@@ -1,0 +1,15 @@
+{
+  "datasets": [
+    "sample-general",
+    "sample-chat",
+    "sample-shop",
+    "sample-agent-traces"
+  ],
+  "domains": [
+    "sample-support-desk"
+  ],
+  "models": [
+    "sample-base",
+    "sample-shop-assistant"
+  ]
+}

@@ -6,9 +6,12 @@ export default function ModelsFleetApp({
   loadedModels = [],
   onSelectModel,
   onContinueTrain,
+  onCreateInstance,
   onRefresh,
 }) {
+  const [ready, setReady] = useState(false);
   const [models, setModels] = useState([]);
+  const [baseInfo, setBaseInfo] = useState({});
   const [loaded, setLoaded] = useState(loadedModels);
   const [tab, setTab] = useState('yours');
   const [busy, setBusy] = useState('');
@@ -22,9 +25,34 @@ export default function ModelsFleetApp({
     const res = await fetch('/api/models/list');
     if (!res.ok) return;
     const data = await res.json();
+    const baseRes = await fetch('/api/instances/bases');
+    const baseData = baseRes.ok ? await baseRes.json() : { bases: [] };
+    setBaseInfo(Object.fromEntries((baseData.bases || []).map((b) => [b.id, b])));
     setModels(data.models || []);
     setLoaded(data.loaded_models || []);
+    setReady(true);
     if (data.active_model) onSelectModel?.(data.active_model);
+  };
+
+  const baseAction = async (id, action, okText) => {
+    try {
+      await post(`/api/instances/bases/${encodeURIComponent(id)}/${action}`, {});
+      flash('success', okText);
+      await loadCatalog();
+      onRefresh?.();
+    } catch (e) {
+      flash('error', e.message);
+    }
+  };
+
+  const verifyBase = async (id) => {
+    const res = await fetch(`/api/instances/bases/${encodeURIComponent(id)}/verify`);
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) return flash('error', typeof data.detail === 'string' ? data.detail : 'Could not check.');
+    flash(
+      data.intact ? 'success' : 'error',
+      data.intact ? `${id} is unchanged since it was locked.` : `${id} no longer matches the weights recorded when it was locked.`,
+    );
   };
 
   useEffect(() => {
@@ -83,7 +111,10 @@ export default function ModelsFleetApp({
   };
 
   const kindLabel = (m) => {
-    if (m.provider === 'local') return 'Trained here';
+    if (m.provider === 'local' && m.role === 'instance') {
+      return `Instance of ${m.instance?.base_id || 'a base'} · ${m.instance?.domain_label || 'no domain'}`;
+    }
+    if (m.provider === 'local') return 'Base · trained here';
     if (m.provider === 'huggingface') return 'Hugging Face';
     if (m.provider === 'ollama') return 'Ollama';
     return m.provider;
@@ -93,23 +124,18 @@ export default function ModelsFleetApp({
     <div>
       {notice && <div className={`notice ${notice.type}`}>{notice.text}</div>}
 
-      <div className="page-header">
-        <p className="page-lead" style={{ margin: 0 }}>
-          Use a model to make it Active. Add ones from Hugging Face or Ollama when you want something stronger than a local checkpoint.
-        </p>
+      <div className="soft-tabs" style={{ justifyContent: 'space-between' }}>
+        <div style={{ display: 'flex', gap: 8 }}>
+          {[
+            ['yours', `Your models (${models.length})`],
+            ['add', 'Add a model'],
+          ].map(([id, label]) => (
+            <button key={id} className={`btn ${tab === id ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setTab(id)}>
+              {label}
+            </button>
+          ))}
+        </div>
         <button className="btn btn-secondary" onClick={loadCatalog}><RefreshCw size={14} /> Refresh</button>
-      </div>
-
-      <div className="soft-tabs">
-        {[
-          ['yours', 'Your models'],
-          ['add', 'Add a model'],
-          ['memory', 'In memory'],
-        ].map(([id, label]) => (
-          <button key={id} className={`btn ${tab === id ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setTab(id)}>
-            {label}
-          </button>
-        ))}
       </div>
 
       {tab === 'yours' && (
@@ -117,6 +143,8 @@ export default function ModelsFleetApp({
           {models.map((m) => {
             const isActive = m.id === activeModel || m.is_active;
             const isLoaded = m.is_loaded || loaded.some((x) => x.id === m.id);
+            const isBase = m.provider === 'local' && m.role !== 'instance';
+            const info = baseInfo[m.id];
             return (
               <div key={m.id} className="card-panel">
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
@@ -124,12 +152,17 @@ export default function ModelsFleetApp({
                     <h3>{m.name}</h3>
                     <div className="hint">{kindLabel(m)}</div>
                   </div>
-                  {isActive && <span className="chip on">In use</span>}
+                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                    {isBase && (m.locked ? <span className="chip on">Locked</span> : <span className="chip">Open</span>)}
+                    {isActive && <span className="chip on">In use</span>}
+                  </div>
                 </div>
                 <div className="hint" style={{ margin: '12px 0' }}>
-                  {isLoaded ? 'Loaded and ready.' : 'Saved, but not in memory yet.'}
-                  {m.val_perplexity ? ` Quality score: ${Number(m.val_perplexity).toFixed(2)}` : ''}
+                  {isLoaded ? 'Ready in memory' : 'Saved on disk'}
+                  {isBase ? ` · ${info?.instance_count ?? 0} instance(s)` : ''}
+                  {m.val_perplexity ? ` · fit score ${Number(m.val_perplexity).toFixed(2)} (lower is better)` : ''}
                 </div>
+                {isBase && info && !info.can_replicate && <p className="hint" style={{ marginBottom: 10 }}>{info.reason}</p>}
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                   {!isActive && (
                     <button className="btn btn-primary" disabled={busy === m.id} onClick={() => handleLoad(m.id)}>
@@ -137,17 +170,36 @@ export default function ModelsFleetApp({
                     </button>
                   )}
                   {isLoaded && (
-                    <button className="btn btn-secondary" onClick={() => handleUnload(m.id)}>Remove from memory</button>
+                    <button className="btn btn-secondary" title="Free the memory this model uses" onClick={() => handleUnload(m.id)}>Unload</button>
                   )}
-                  {m.provider === 'local' && (
-                    <button className="btn btn-secondary" onClick={() => onContinueTrain?.(m.id)}>Improve</button>
+                  {isBase && info?.can_replicate && (
+                    <button className="btn btn-secondary" onClick={() => onCreateInstance?.(m.id)}>Make an instance</button>
+                  )}
+                  {isBase && (
+                    <button className="btn btn-secondary" title="Continue training into a new base; this one stays as it is" onClick={() => onContinueTrain?.(m.id)}>Train more</button>
+                  )}
+                  {isBase && !m.locked && (
+                    <button className="btn btn-secondary" title="Freeze the weights so instances can rely on them" onClick={() => baseAction(m.id, 'lock', `${m.id} is locked.`)}>Lock</button>
+                  )}
+                  {isBase && m.locked && (
+                    <>
+                      <button className="btn btn-secondary" onClick={() => verifyBase(m.id)}>Check it is unchanged</button>
+                      <button
+                        className="btn btn-secondary"
+                        disabled={(info?.instance_count ?? 0) > 0}
+                        title={(info?.instance_count ?? 0) > 0 ? 'Instances depend on this base' : 'Allow changes to this base again'}
+                        onClick={() => baseAction(m.id, 'unlock', `${m.id} is unlocked.`)}
+                      >
+                        Unlock
+                      </button>
+                    </>
                   )}
                   <button className="btn btn-secondary" onClick={() => handleDelete(m.id)}>Delete</button>
                 </div>
               </div>
             );
           })}
-          {models.length === 0 && (
+          {ready && models.length === 0 && (
             <div className="card-panel empty-state" style={{ gridColumn: '1 / -1' }}>
               <p>No models yet. Train one, or open Add a model.</p>
             </div>
@@ -220,24 +272,6 @@ export default function ModelsFleetApp({
         </div>
       )}
 
-      {tab === 'memory' && (
-        <div className="card-panel">
-          <h3 style={{ marginBottom: 8 }}>What is loaded right now</h3>
-          <p className="hint" style={{ marginBottom: 14 }}>
-            Models in memory use your computer. Remove one if you need space.
-          </p>
-          {loaded.length === 0 && <p className="hint">Nothing is loaded. Use a model from Your models.</p>}
-          {loaded.map((m) => (
-            <div key={m.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid var(--border-subtle)' }}>
-              <div>
-                <strong>{m.id}</strong>
-                <div className="hint">{m.provider}{m.id === activeModel ? ' · in use' : ''}</div>
-              </div>
-              <button className="btn btn-secondary" onClick={() => handleUnload(m.id)}>Remove from memory</button>
-            </div>
-          ))}
-        </div>
-      )}
     </div>
   );
 }

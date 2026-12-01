@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any, Iterable, List, Optional, Sequence
 
 SUPPORTED_SUFFIXES = {".txt", ".md", ".json", ".jsonl", ".csv", ".tsv"}
-SECTORS = ("general", "language", "code", "chat")
+SECTORS = ("general", "language", "code", "chat", "agent")
 MAX_PREVIEW_CHARS = 240
 MAX_SAMPLE_CHARS = 20_000
 LONG_DOC_CHARS = 2_400

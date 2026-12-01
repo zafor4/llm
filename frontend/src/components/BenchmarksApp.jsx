@@ -50,11 +50,7 @@ export default function BenchmarksApp() {
 
   return (
     <div className="benchmarks-app">
-      <div className="app-header">
-        <div>
-          <h2>Health</h2>
-          <p>Recorded results and a one-click check that the hub still works.</p>
-        </div>
+      <div className="page-toolbar">
         <div style={{ display: 'flex', gap: '0.75rem' }}>
           <button 
             className="btn btn-primary"
@@ -62,7 +58,7 @@ export default function BenchmarksApp() {
             disabled={isRunningTests}
           >
             {isRunningTests ? <RefreshCw size={16} className="spinning" /> : <Play size={16} />}
-            Execute Unit Tests Suite
+            Run all checks
           </button>
         </div>
       </div>

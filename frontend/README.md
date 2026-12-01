@@ -1,6 +1,6 @@
 # Intelligence Hub UI
 
-React 19 + Vite workshop. Pages: Home, Models, Datasets, Resources, Train, Chat, Tasks, Connect, Health.
+React 19 + Vite workshop. Pages: Home, Models, Instances, Datasets, Domains, Resources, Train, Chat, Tasks, Connect, Health.
 
 In development, Vite listens on **port 3000** and proxies `/api`, `/v1`, and `/results` to `http://127.0.0.1:8000`.
 

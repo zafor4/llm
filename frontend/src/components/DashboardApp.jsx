@@ -1,84 +1,88 @@
 import React from 'react';
-import { MessageSquare, PlusCircle, ListChecks, Boxes, Gauge, Library } from 'lucide-react';
+import { Check, Library, PlusCircle, Copy } from 'lucide-react';
+import SampleWorkspace from './SampleWorkspace';
 
-export default function DashboardApp({ vitals, setActiveApp, activeModel, modelsList, loadedModels }) {
-  const actions = [
-    { id: 'chat', title: 'Chat', desc: 'Ask the model you are using a question.', icon: MessageSquare },
-    { id: 'datasets', title: 'Include a dataset', desc: 'Add your own files or text, then train a model on them.', icon: Library },
-    { id: 'training', title: 'Train a model', desc: 'Create a new one, or improve one you already have.', icon: PlusCircle },
-    { id: 'agent', title: 'Run a practice task', desc: 'See an agent fix a bug or complete a small job.', icon: ListChecks },
-    { id: 'models', title: 'Add or switch models', desc: 'Bring in Hugging Face, Ollama, or a local checkpoint.', icon: Boxes },
-    { id: 'resources', title: 'Manage resources', desc: 'See GPU and RAM, include a model, or free space.', icon: Gauge },
+function plural(n, one, many) {
+  return `${n} ${n === 1 ? one : many}`;
+}
+
+export default function DashboardApp({ vitals, setActiveApp, onRefresh }) {
+  if (vitals.datasets_count === undefined) return <p className="hint">Loading your workspace…</p>;
+
+  const datasets = vitals.datasets_count ?? 0;
+  const bases = vitals.bases_count ?? 0;
+  const instances = vitals.instances_count ?? 0;
+  const training = vitals.training_status === 'TRAINING';
+
+  const steps = [
+    {
+      id: 'datasets',
+      icon: Library,
+      title: 'Datasets',
+      done: datasets > 0,
+      count: plural(datasets, 'dataset', 'datasets'),
+      text: 'The text your models learn from. Add it once and reuse it for any training.',
+      action: datasets > 0 ? 'Open datasets' : 'Add a dataset',
+    },
+    {
+      id: 'training',
+      icon: PlusCircle,
+      title: 'Base models',
+      done: bases > 0,
+      count: plural(bases, 'base', 'bases'),
+      text: 'A base is trained once and kept stable. Everything else is copied from it.',
+      action: bases > 0 ? 'Train another' : 'Train a base',
+    },
+    {
+      id: 'instances',
+      icon: Copy,
+      title: 'Domain instances',
+      done: instances > 0,
+      count: plural(instances, 'instance', 'instances'),
+      text: 'A copy of a base, specialized for one field such as shop support or a course platform.',
+      action: instances > 0 ? 'Open instances' : 'Make an instance',
+    },
   ];
+  const nextIndex = steps.findIndex((s) => !s.done);
 
   return (
     <div>
-      <div className="page-header">
-        <div>
-          <h2>Welcome back</h2>
-          <p className="page-lead">
-            This hub stores your models, trains new ones, and lets other apps call them.
-            Chat and Tasks are just for trying things out.
-          </p>
+      {training && (
+        <div className="notice success" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+          <span>A training job is running.</span>
+          <button className="btn btn-secondary" onClick={() => setActiveApp('training')}>See progress</button>
         </div>
-      </div>
+      )}
 
-      <div className="card-panel" style={{ marginBottom: 20 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', alignItems: 'center' }}>
-          <div>
-            <div className="hint">You are using</div>
-            <div style={{ fontSize: '1.25rem', fontWeight: 700, marginTop: 4 }}>{activeModel || 'No model loaded yet'}</div>
-            <p className="hint" style={{ marginTop: 6 }}>
-              {activeModel
-                ? 'Chat, Tasks, and Connect all go through this model until you change it.'
-                : 'Open Models and load one, or train a new model first.'}
-            </p>
-          </div>
-          <button className="btn btn-primary" onClick={() => setActiveApp('models')}>
-            {activeModel ? 'Change model' : 'Choose a model'}
-          </button>
-        </div>
-      </div>
-
-      <h3 style={{ fontFamily: 'var(--font-display)', marginBottom: 12 }}>What do you want to do?</h3>
-      <div className="action-grid" style={{ marginBottom: 24 }}>
-        {actions.map((a) => {
-          const Icon = a.icon;
+      <div className="step-grid">
+        {steps.map((s, i) => {
+          const Icon = s.icon;
+          const isNext = i === nextIndex;
           return (
-            <button key={a.id} className="card-panel action-card" onClick={() => setActiveApp(a.id)}>
-              <Icon size={20} color="var(--accent-blue)" />
-              <h3>{a.title}</h3>
-              <p className="hint">{a.desc}</p>
-            </button>
+            <div key={s.id} className={`card-panel step-card ${isNext ? 'next' : ''}`}>
+              <div className="step-head">
+                <span className={`step-badge ${s.done ? 'done' : ''}`}>
+                  {s.done ? <Check size={14} /> : <Icon size={14} />}
+                </span>
+                <span className="hint">Step {i + 1}{isNext ? ' · next' : ''}</span>
+              </div>
+              <h3>{s.title}</h3>
+              <div className="step-count">{s.count}</div>
+              <p className="hint">{s.text}</p>
+              <button
+                className={`btn ${isNext ? 'btn-primary' : 'btn-secondary'}`}
+                style={{ marginTop: 'auto' }}
+                onClick={() => setActiveApp(s.id)}
+              >
+                {s.action}
+              </button>
+            </div>
           );
         })}
       </div>
 
-      <div className="stat-grid">
-        <div className="card-panel">
-          <div className="hint">Models you have</div>
-          <div style={{ fontSize: '1.4rem', fontWeight: 700 }}>{(modelsList || []).length}</div>
-        </div>
-        <div className="card-panel">
-          <div className="hint">Ready in memory</div>
-          <div style={{ fontSize: '1.4rem', fontWeight: 700 }}>{(loadedModels || []).length}</div>
-        </div>
-        <div className="card-panel">
-          <div className="hint">Datasets you have</div>
-          <div style={{ fontSize: '1.4rem', fontWeight: 700 }}>{vitals.datasets_count ?? 0}</div>
-        </div>
-        <div className="card-panel">
-          <div className="hint">Computer</div>
-          <div style={{ fontSize: '1.05rem', fontWeight: 700, marginTop: 6 }}>
-            {vitals.cuda_available ? 'GPU is available' : 'Using CPU'}
-          </div>
-        </div>
-        <div className="card-panel">
-          <div className="hint">Training</div>
-          <div style={{ fontSize: '1.05rem', fontWeight: 700, marginTop: 6 }}>
-            {vitals.training_status === 'TRAINING' ? 'A job is running' : 'Idle'}
-          </div>
-        </div>
+      <div style={{ marginTop: 24 }}>
+        <SampleWorkspace onDone={onRefresh} />
       </div>
     </div>
   );

@@ -11,7 +11,7 @@ from pydantic import BaseModel
 
 from src.hub.activity import log_event
 from src.hub.registry import list_models
-from src.hub.resources import get_resource_snapshot
+from src.hub.resources import allocation_options, get_resource_snapshot
 from src.hub.runtime import active_model_id, load_model, loaded_models, set_active, unload
 from src.api.routers.trainer import TRAIN_STATE
 
@@ -45,6 +45,12 @@ def resource_board():
             "total_steps": TRAIN_STATE.get("total_steps"),
         },
     }
+
+
+@router.get("/allocation")
+def allocation():
+    """What a training job may be given on this machine, with defaults."""
+    return allocation_options()
 
 
 @router.post("/include")
